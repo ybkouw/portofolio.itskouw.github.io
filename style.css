@@ -48,9 +48,12 @@ body::after {
 .mast {position:sticky;top:0;z-index:5;background:var(--paper)}
 .bar,.bar-tools,nav,.language,.button,.text-link,.actions,.place,.section-title,.round,h2,.footer-head,.links,.email,.signoff,.demo-header {display:flex;align-items:center}
 .bar {height:var(--header);position:relative;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo {font:650 2.65rem/.9 var(--serif);letter-spacing:-.09em;padding-top:.17em;padding-right:6px}
-.logo span,h1 span {color:var(--accent)}
-.logo,.role,.place,.contact {color:var(--navy)}
+.logo {display:grid;place-items:center;flex:none;width:clamp(52px,4.45vw,64px);min-height:48px}
+.logo img {display:block;width:100%;height:auto}
+.logo .walet-dark,[data-theme=dark] .logo .walet-light {display:none}
+[data-theme=dark] .logo .walet-dark {display:block}
+h1 span {color:var(--accent)}
+.role,.place,.contact {color:var(--navy)}
 nav {gap:clamp(23px,2.4vw,47px);margin-left:6%}
 nav a {display:flex;align-items:center;min-height:46px;font-size:.975rem;font-weight:540;letter-spacing:-.012em;position:relative}
 nav a::after {content:"";position:absolute;left:0;right:0;height:2px;bottom:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s}
@@ -219,7 +222,7 @@ dialog p {margin-block:14px;font-size:1rem}
   nav a::after {display:none}
   .nav-contact {display:flex}
   .contact {min-height:42px;font-size:.89rem;padding-inline:16px}
-  .logo {font-size:2.35rem;display:flex;align-items:center;min-height:44px}
+  .logo {width:48px}
   .intro {width:54%;padding-block:52px}
   .summary {font-size:.975rem;max-width:90%}
   .artwork {width:46%}
