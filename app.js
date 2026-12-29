@@ -30,6 +30,9 @@ const localize = (id, en) => language === 'en' ? en : id;
 function setLanguage(lang) {
   language = lang;
   document.documentElement.lang = lang;
+  const description = one('meta[name="description"]');
+  description.dataset.descriptionId ??= description.content;
+  description.content = localize(description.dataset.descriptionId, description.dataset.descriptionEn);
   for (const node of all('[data-en]')) {
     node.dataset.id ??= node.textContent;
     node.textContent = localize(node.dataset.id, node.dataset.en);
