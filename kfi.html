@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Customs Document Monitoring System — Sofyar Angkouw">Sistem Monitoring Dokumen Pabean — Sofyar Angkouw</title>
+  <meta name="description" content="Studi kasus pengembangan aplikasi web untuk memantau dokumen pabean, respons CEISA, dan tindak lanjut pengajuan lintas tahun di PT Kalimantan Ferro Industry.">
+  <meta name="theme-color" content="#fcf8f1">
+  <script>
+    try {
+      if (localStorage.getItem('sa-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
+  <script defer src="monitor.js?v=3"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="toggle" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="page" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></symbol>
+    <symbol id="mark" viewBox="0 0 44 44">
+      <path stroke-width="3.8" d="M25.4 16.4C30.4 19.4 34 24.3 35 28.9 36.1 33.6 34.5 37.8 31.4 39.4 28.4 41.1 24.1 40.1 20.7 36.7 17.4 33.3 15.3 27.6 15.4 21.8 15.6 16.1 18 10.5 21.5 7.3 25 4 29.4 3.3 32.3 5.1 35.3 6.9 36.6 11.2 35.4 15.8 34.1 20.3 30.2 25.1 25.1 27.8 20.1 30.5 14 31.2 9.5 29.8 4.9 28.4 2.1 24.9 2.2 21.5 2.3 18 5.3 14.7 9.9 13.5 14.5 12.4 20.5 13.4 25.4 16.4Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#utama" data-en="Skip to content">Langsung ke konten</a>
+  <header class="mast" id="beranda">
+    <div class="wrap bar">
+      <a href="index.html#beranda" class="logo" aria-label="Sofyar Angkouw">SA<span>.</span></a>
+      <div class="bar-tools">
+        <div class="language" role="group" aria-label="Bahasa" data-label="Language">
+          <button lang="id" type="button" aria-pressed="true" aria-label="Bahasa Indonesia">ID</button>
+          <span aria-hidden="true">/</span>
+          <button lang="en" type="button" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+        <button class="theme" type="button" aria-label="Mode gelap" data-label="Dark mode" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <a class="button contact" href="#kontak">
+          <span data-en="Get in touch">Hubungi Saya</span><svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="utama" class="wrap detail">
+    <a class="text-link back" href="index.html#proyek"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-en="Back to projects">Kembali ke proyek</span></a>
+    <section class="project case-intro" aria-labelledby="title">
+      <div class="story">
+        <div class="category" data-en="Case study · PT Kalimantan Ferro Industry">Studi kasus · PT Kalimantan Ferro Industry</div>
+        <h1 id="title" data-en="Customs Document Monitoring System">Sistem Monitoring Dokumen Pabean</h1>
+        <p data-en="A declaration filed in December may be registered in January. Which year should it appear in, and how can the team find the original submission?">Dokumen yang diajukan pada Desember bisa terdaftar pada Januari. Dokumen itu masuk laporan tahun berapa, dan bagaimana tim bisa menemukan pengajuan awalnya?</p>
+        <p data-en="I built a web app that keeps both dates in one record. The team can track BC 2.0, 2.3, 3.0 and 4.0 declarations from the first draft through the latest customs response.">Saya membangun aplikasi web yang menyimpan kedua tanggal dalam satu catatan. Tim bisa memantau dokumen BC 2.0, 2.3, 3.0, dan 4.0 sejak draf dibuat hingga respons terakhir Bea Cukai.</p>
+          <div class="tools" aria-label="Teknologi" data-label="Technologies">
+            <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span>
+          </div>
+      </div>
+        <div class="tracker" role="group" aria-labelledby="monitor-title">
+          <div class="panel-top">
+            <strong id="monitor-title" data-en="Customs records">Dokumen pabean</strong>
+            <span data-en="Demo · Fictional data">Demo · Data fiktif</span>
+          </div>
+          <div class="filters">
+            <label class="search-field">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="search" placeholder="Cari nomor atau jenis BC" aria-label="Cari nomor atau jenis BC" data-label="Search by ID or BC type" autocomplete="off">
+            </label>
+            <select id="status" aria-label="Filter dokumen" data-label="Filter records">
+              <option value="all" data-en="All records">Semua dokumen</option>
+              <option value="history" data-en="CEISA history">Riwayat CEISA</option>
+              <option value="reminder" data-en="Reminders">Pengingat</option>
+            </select>
+          </div>
+          <div class="record-list" id="records"></div>
+          <p id="empty" hidden><span data-en="No matching records.">Dokumen tidak ditemukan.</span> <button type="button" class="clear" data-en="Clear filters">Hapus filter</button></p>
+          <p class="hint" data-en="Select a record to view its history or preview a reminder.">Pilih dokumen untuk melihat riwayat atau contoh pengingat.</p>
+        </div>
+    </section>
+    <section class="example" aria-labelledby="year-title">
+      <div class="category" data-en="Example · SIM-001 · Fictional data">Contoh · SIM-001 · Data fiktif</div>
+      <h2 id="year-title" data-en="Two years, one document">Satu dokumen, dua tahun</h2>
+      <ol class="year-flow">
+        <li><span data-en="Submitted">Pengajuan</span><strong data-en="31 Dec 2025">31 Des 2025</strong><p data-en="The submission date stays in the document history.">Tanggal pengajuan tetap tersimpan di riwayat dokumen.</p></li>
+        <li><span data-en="Registered">Pendaftaran</span><strong>2 Jan 2026</strong><p data-en="The CEISA response matches the submission number.">Sistem mencocokkan respons CEISA dengan nomor aju.</p></li>
+        <li><span data-en="Reporting year">Tahun laporan</span><strong>2026</strong><p data-en="The registration date determines the year in the report.">Dokumen masuk ke laporan sesuai tahun pendaftaran.</p></li>
+      </ol>
+    </section>
+    <section class="steps">
+      <h2 data-en="How the team uses the app">Cara tim menggunakan aplikasi</h2>
+      <div class="step">
+        <div class="step-head"><span aria-hidden="true">01</span><h3 data-en="Reviewing CEISA responses">Memeriksa respons CEISA</h3></div>
+        <p data-en="The app looks up the submission number first. If it is missing, it checks the registration number and date. When several records match, the team reviews them before selecting one.">Sistem mencari dokumen berdasarkan nomor aju. Jika nomor aju tidak tersedia, sistem memeriksa nomor dan tanggal pendaftaran. Jika ada beberapa dokumen yang cocok, tim perlu memeriksanya sebelum memilih dokumen yang tepat.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span aria-hidden="true">02</span><h3 data-en="Following up on documents">Menindaklanjuti dokumen</h3></div>
+        <p data-en="Unsubmitted drafts remain visible after the new year. The team can prepare WhatsApp reminders for outstanding drafts, final invoice revisions or upcoming arrivals and review them in Indonesian, English or Mandarin.">Draf yang belum diajukan tetap terlihat setelah pergantian tahun. Tim dapat menyiapkan pesan WhatsApp untuk mengingatkan rekan kerja tentang draf, revisi faktur akhir, atau perkiraan kedatangan barang. Pesan dapat ditinjau dalam bahasa Indonesia, Inggris, atau Mandarin.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span aria-hidden="true">03</span><h3 data-en="Preparing reports">Menyiapkan laporan</h3></div>
+        <p data-en="The team can import Excel files, filter declarations by status and update multiple records together. The resulting data can be exported to Excel for reporting.">Tim dapat mengimpor data dari Excel, memfilter dokumen berdasarkan status, lalu memperbarui beberapa catatan sekaligus. Hasilnya bisa diekspor kembali ke Excel untuk pelaporan.</p>
+      </div>
+    </section>
+    <div class="takeaway">
+      <h2 data-en="What changes for the team">Manfaat bagi tim</h2>
+      <p data-en="The team can trace the original submission from the report, see which drafts still need action and review a reminder before sharing it.">Dari laporan tahun berjalan, tim bisa menelusuri tanggal pengajuan awal, memeriksa draf yang masih tertunda, dan meninjau isi pengingat sebelum membagikannya.</p>
+    </div>
+    <div class="related"><a class="text-link case-link" href="bento.html"><span data-en="Bento Group final project">Tugas akhir Bento Group</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </main>
+  <footer id="kontak">
+    <div class="wrap">
+      <div class="footer-head">
+        <h2><svg aria-hidden="true"><use href="#mark"/></svg><span data-en="Get in Touch">Hubungi Saya</span></h2>
+        <a class="round" href="#utama" aria-label="Kembali ke atas" data-label="Back to top"><svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="links">
+        <div class="email">
+          <a href="mailto:opii.angkouw@gmail.com">opii.angkouw@gmail.com</a>
+          <button type="button" class="round" id="copy-email" aria-label="Salin email" data-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status"></span>
+        </div>
+        <a class="text-link" href="https://www.linkedin.com/in/itskouw" target="_blank" rel="noopener noreferrer">LinkedIn<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="signoff"><span>© Sofyar Nutfah Afrizal Angkouw</span><span>Samarinda, Indonesia</span></div>
+    </div>
+  </footer>
+  <dialog id="demo" aria-labelledby="demo-title">
+    <div class="demo-header">
+      <div>
+        <div class="category" data-en="Demo · Fictional data">Demo · Data fiktif</div>
+        <h2 id="demo-title"></h2>
+      </div>
+      <form method="dialog"><button class="round close" aria-label="Tutup" data-label="Close" autofocus><svg aria-hidden="true"><use href="#toggle"/></svg></button></form>
+    </div>
+    <p id="context"></p>
+    <ol id="timeline"></ol>
+    <div id="message">
+      <div class="message-title">
+        <strong data-en="WhatsApp preview">Pratinjau WhatsApp</strong>
+        <select id="message-language" aria-label="Bahasa pesan" data-label="Message language">
+          <option value="id">Indonesia</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+      <p id="preview" aria-live="polite"></p>
+      <small data-en="This demo does not send messages.">Demo ini tidak mengirim pesan.</small>
+    </div>
+  </dialog>
+</body>
+</html>

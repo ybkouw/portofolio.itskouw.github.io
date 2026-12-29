@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sofyar Angkouw — Portofolio</title>
-  <meta name="description" content="Portofolio Sofyar Nutfah Afrizal Angkouw dari Samarinda. Jelajahi pengalaman kerja dan proyek saya di bidang administrasi, operasional, dan teknologi.">
+  <title data-en="Sofyar Angkouw — Portfolio">Sofyar Angkouw — Portofolio</title>
+  <meta name="description" content="Portofolio Sofyar Nutfah Afrizal Angkouw. Pengalaman di bidang operasional, administrasi ekspor-impor, dan pengembangan aplikasi web di Samarinda.">
   <meta name="theme-color" content="#fcf8f1">
+  <script>
+    try {
+      if (localStorage.getItem('sa-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
+  <script defer src="monitor.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,9 +26,19 @@
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="toggle" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="page" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></symbol>
     <symbol id="mark" viewBox="0 0 44 44">
       <path stroke-width="3.8" d="M25.4 16.4C30.4 19.4 34 24.3 35 28.9 36.1 33.6 34.5 37.8 31.4 39.4 28.4 41.1 24.1 40.1 20.7 36.7 17.4 33.3 15.3 27.6 15.4 21.8 15.6 16.1 18 10.5 21.5 7.3 25 4 29.4 3.3 32.3 5.1 35.3 6.9 36.6 11.2 35.4 15.8 34.1 20.3 30.2 25.1 25.1 27.8 20.1 30.5 14 31.2 9.5 29.8 4.9 28.4 2.1 24.9 2.2 21.5 2.3 18 5.3 14.7 9.9 13.5 14.5 12.4 20.5 13.4 25.4 16.4Z"/>
     </symbol>
+    <symbol id="sap" viewBox="0 0 32 26"><path d="M1 3h30L18 23H1Z" fill="currentColor" stroke="none"/><path d="M7.6 10q-4-1.8-4 1c0 1.9 4 1.2 4 3.6q0 2.8-4 .8M9 16l2.6-6.5h.7l2.6 6.5m-4.7-2h3.6m3 2V9.5H19a2.1 2.1 0 0 1 0 4h-2" stroke="var(--paper)" stroke-width="1.6"/></symbol>
+    <symbol id="excel" viewBox="0 0 24 24"><path d="M9 6V3h13v18H9v-3m6-15v18m1-12h6m-6 6h6M2 6h12v12H2zM6 9l4 6m0-6-4 6"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8v6H8zM12 12v6m-4-3h8"/></symbol>
+    <symbol id="script" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="js" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M11 10v6q0 4-4 1m11-6q-4-2.2-4 1c0 2.5 5 1.5 4.5 4.5q-.5 3-5 .7"/></symbol>
   </svg>
   <a class="skip" href="#utama" data-en="Skip to content">Langsung ke konten</a>
   <header class="mast">
@@ -30,6 +46,7 @@
       <a href="#beranda" class="logo" aria-label="Sofyar Angkouw">SA<span>.</span></a>
       <nav id="nav" aria-label="Navigasi utama" data-label="Main navigation">
         <a href="#beranda" aria-current="location" data-en="Home">Beranda</a>
+        <a href="#tentang" data-en="About">Tentang</a>
         <a href="#pengalaman" data-en="Experience">Pengalaman</a>
         <a href="#proyek" data-en="Projects">Proyek</a>
         <a href="#keahlian" data-en="Skills">Keahlian</a>
@@ -41,6 +58,9 @@
           <span aria-hidden="true">/</span>
           <button lang="en" type="button" aria-pressed="false" aria-label="English">EN</button>
         </div>
+        <button class="theme" type="button" aria-label="Mode gelap" data-label="Dark mode" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>
+        </button>
         <a class="button contact" href="#kontak">
           <span data-en="Get in touch">Hubungi Saya</span><svg aria-hidden="true"><use href="#out"/></svg>
         </a>
@@ -54,16 +74,40 @@
         <div class="intro">
           <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Samarinda, Indonesia</div>
           <h1 id="nama" aria-label="Sofyar Nutfah Afrizal Angkouw">Sofyar<br>Angkouw<span>.</span></h1>
-          <p class="role" data-en="Administration, Operations &amp; Technology">Administrasi, Operasional &amp; Teknologi</p>
-          <p class="summary" data-en="I manage operational data and build web tools that help teams find documents and track their status.">Saya mengelola data operasional dan membuat aplikasi web agar tim bisa mencari dokumen dan melacak statusnya.</p>
+          <p class="role" data-en="Operations, Administration &amp; Digital Solutions">Operasional, Administrasi &amp; Solusi Digital</p>
+          <p class="summary" data-en="I handle import and export documentation and build web apps that help teams track submissions and follow up on outstanding work.">Saya menangani administrasi ekspor-impor dan membangun aplikasi web agar tim bisa melacak pengajuan dan menindaklanjuti dokumen yang tertunda.</p>
           <div class="actions">
-            <a class="button primary" href="cv/CV-Sofyar-Angkouw-ID.pdf" download>
-              <svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">Unduh CV</span>
-            </a>
+            <div class="cv-actions">
+              <button type="button" id="view-cv" aria-haspopup="dialog" aria-controls="cv-reader"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="View CV">Lihat CV</span></button>
+              <a class="primary" data-pdf href="cv/CV-Sofyar-Angkouw-ID.pdf" aria-label="Unduh CV" data-label="Download CV" download><svg aria-hidden="true"><use href="#download"/></svg></a>
+            </div>
             <a class="text-link" href="#proyek"><span data-en="View projects">Lihat Proyek</span><svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
         </div>
         <img class="artwork" src="assets/abstrak.webp" width="1254" height="1254" fetchpriority="high" alt="">
+      </div>
+    </section>
+    <section id="tentang" aria-labelledby="about-title">
+      <div class="band">
+        <dl class="wrap numbers">
+          <div><dt data-en="Customs documents per month">Dokumen pabean per bulan</dt><dd>30–50</dd></div>
+          <div><dt data-en="Declaration types tracked in the app">Jenis dokumen BC dalam aplikasi</dt><dd>4</dd></div>
+          <div><dt data-en="Languages for WhatsApp reminders">Bahasa pengingat WhatsApp</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <div class="wrap block about">
+        <h2 id="about-title"><svg aria-hidden="true"><use href="#mark"/></svg><span data-en="About Me">Tentang Saya</span></h2>
+        <div class="bio">
+          <p data-en="I’m Sofyar Nutfah Afrizal Angkouw, an Informatics graduate from Universitas Teknologi Yogyakarta. I started in store operations, then moved into logistics and IT support at Lotte Grosir Samarinda.">Saya Sofyar Nutfah Afrizal Angkouw, lulusan Informatika Universitas Teknologi Yogyakarta. Saya memulai karier di operasional gerai, lalu beralih ke pengendalian logistik dan dukungan TI di Lotte Grosir Samarinda.</p>
+          <p data-en="At PT Kalimantan Ferro Industry, I handle customs documentation and cargo insurance for nickel ore shipments. I also built a web app that flags outstanding drafts and prepares reminders for the team in three languages.">Di PT Kalimantan Ferro Industry, saya menangani dokumen pabean dan asuransi pengiriman bijih nikel. Di sana, saya membuat aplikasi yang menandai draf tertunda dan menyiapkan pesan pengingat untuk tim dalam tiga bahasa.</p>
+          <ul class="technologies" aria-label="Perangkat dan teknologi" data-label="Tools and technologies">
+            <li><svg aria-hidden="true"><use href="#sap"/></svg>SAP</li>
+            <li><svg aria-hidden="true"><use href="#excel"/></svg>Excel</li>
+            <li><svg aria-hidden="true"><use href="#script"/></svg>Apps Script</li>
+            <li><svg aria-hidden="true"><use href="#sheet"/></svg>Google Sheets</li>
+            <li><svg aria-hidden="true"><use href="#js"/></svg>JavaScript</li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="wrap block" id="pengalaman" aria-labelledby="jobs-title">
@@ -126,12 +170,12 @@
         <div class="story">
           <div class="category">PT Kalimantan Ferro Industry (KFI)</div>
           <h3 id="customs-title" data-en="Customs Document Monitoring System">Sistem Monitoring Dokumen Pabean</h3>
-          <p data-en="I built a web app for the import and export team to track BC 2.0, 2.3, 3.0 and 4.0 declarations in one place. The app uses submission numbers to match declarations with responses from CEISA, Indonesia’s customs system.">Saya mengembangkan aplikasi web agar tim ekspor-impor dapat memantau dokumen BC 2.0, 2.3, 3.0, dan 4.0 dalam satu sistem. Aplikasi ini mencocokkan respons Bea Cukai di CEISA dengan nomor pengajuan setiap dokumen.</p>
-          <p data-en="For example, a declaration submitted in December 2025 and registered in January 2026 appears in the 2026 report. The original submission date stays in the document history.">Misalnya, dokumen yang diajukan pada Desember 2025 dan terdaftar pada Januari 2026 masuk ke laporan 2026. Tim tetap bisa melihat tanggal pengajuan awal di riwayat dokumen.</p>
-          <p data-en="The team can also update multiple records at once, import and export Excel files, and draft WhatsApp reminders in Indonesian, English or Mandarin.">Tim juga dapat memperbarui beberapa dokumen sekaligus, mengimpor dan mengekspor berkas Excel, serta menyiapkan pengingat WhatsApp dalam bahasa Indonesia, Inggris, atau Mandarin.</p>
+          <p data-en="I developed a web app to track BC 2.0, 2.3, 3.0 and 4.0 declarations. It matches each document with responses from CEISA, Indonesia’s customs system, using the submission number.">Saya mengembangkan aplikasi web untuk memantau dokumen BC 2.0, 2.3, 3.0, dan 4.0. Sistem mencocokkan respons Bea Cukai di CEISA dengan nomor pengajuan setiap dokumen.</p>
+          <p data-en="The team can trace a submission across calendar years and prepare WhatsApp reminders in Indonesian, English or Mandarin.">Tim dapat menelusuri pengajuan lintas tahun dan menyiapkan pengingat WhatsApp dalam bahasa Indonesia, Inggris, atau Mandarin.</p>
           <div class="tools" aria-label="Teknologi" data-label="Technologies">
             <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span>
           </div>
+          <a class="text-link case-link" href="kfi.html"><span data-en="View case study">Lihat studi kasus</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="tracker" role="group" aria-labelledby="monitor-title">
           <div class="panel-top">
@@ -159,7 +203,8 @@
           <div class="category" data-en="Final project · Universitas Teknologi Yogyakarta · 2022">Tugas akhir · Universitas Teknologi Yogyakarta · 2022</div>
           <h3 id="saw-title" data-en="Employee Performance Evaluation">Penilaian Kinerja Karyawan</h3>
           <p data-en="For my undergraduate project in Informatics, I built a web application to evaluate employee performance at Bento Group Indonesia.">Dalam tugas akhir S1 Informatika, saya mengembangkan aplikasi web untuk menilai kinerja karyawan Bento Group Indonesia.</p>
-          <p data-en="The application uses Simple Additive Weighting (SAW) to calculate a performance score for each employee. Each criterion’s weight determines how much it contributes to the final score.">Aplikasi ini menggunakan metode Simple Additive Weighting (SAW) untuk menghitung skor akhir setiap karyawan. Semakin besar bobot suatu kriteria, semakin besar pengaruhnya terhadap hasil penilaian.</p>
+          <p data-en="The application uses Simple Additive Weighting (SAW) to combine scores from multiple criteria into a single score for each employee.">Aplikasi ini menggunakan metode Simple Additive Weighting (SAW) untuk menggabungkan nilai dari beberapa kriteria menjadi satu skor akhir bagi setiap karyawan.</p>
+          <a class="text-link case-link" href="bento.html"><span data-en="Explore final project">Lihat tugas akhir</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="method">
           <h4 data-en="How SAW works">Cara kerja metode SAW</h4>
@@ -179,6 +224,14 @@
           </ol>
         </div>
       </article>
+      <aside id="simulasi" class="lab-link" aria-labelledby="lab-title">
+        <div>
+          <div class="category" data-en="Interactive demos · Fictional data">Simulasi interaktif · Data fiktif</div>
+          <h3 id="lab-title" data-en="Inventory and cargo insurance">Persediaan dan asuransi kargo</h3>
+          <p data-en="Reconcile a stock count, track an insurance application or export a report.">Coba cocokkan stok, pantau pengajuan asuransi, atau unduh laporan.</p>
+        </div>
+        <a class="text-link button" href="simulasi.html"><span data-en="Try the demos">Coba simulasi</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </aside>
     </section>
     <section class="wrap block background" id="keahlian" aria-label="Keahlian dan pendidikan" data-label="Skills and education">
       <div>
@@ -243,6 +296,17 @@
       </div>
       <p id="preview" aria-live="polite"></p>
       <small data-en="This demo does not send messages.">Demo ini tidak mengirim pesan.</small>
+    </div>
+  </dialog>
+  <dialog id="cv-reader" aria-labelledby="cv-title">
+    <div class="reader-bar">
+      <h2 id="cv-title" data-en="CV preview">Pratinjau CV</h2>
+      <button id="zoom-cv" class="round" type="button" aria-label="Perbesar CV" data-label="Zoom in" aria-pressed="false"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
+      <a class="button" data-pdf href="cv/CV-Sofyar-Angkouw-ID.pdf" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download PDF">Unduh PDF</span></a>
+      <form method="dialog"><button class="round close" aria-label="Tutup" data-label="Close" autofocus><svg aria-hidden="true"><use href="#toggle"/></svg></button></form>
+    </div>
+    <div class="cv-sheet" tabindex="0" role="region" aria-label="CV Sofyar Angkouw">
+      <img alt="CV Sofyar Nutfah Afrizal Angkouw" width="1449" height="2048">
     </div>
   </dialog>
 </body>
