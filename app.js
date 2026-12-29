@@ -46,6 +46,9 @@ function setLanguage(lang) {
     link.dataset.path ??= link.getAttribute('href');
     link.href = link.dataset.path.replace('.html', localize('.html', '.html?lang=en'));
   }
+  for (const preview of all('img[data-preview]')) {
+    preview.src = 'assets/previews/' + preview.dataset.preview + '-' + lang + '.png';
+  }
   for (const link of all('[data-pdf]')) {
     link.href = 'cv/CV-Sofyar-Angkouw-' + lang.toUpperCase() + '.pdf?v=9';
     link.title = localize('Unduh CV', 'Download CV');
