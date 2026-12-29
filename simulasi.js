@@ -1,150 +1,136 @@
 'use strict';
 
-// Fictional records for the demo. Only numbers and predefined stages are editable.
-const stock = [
-  { label: ['Kertas A4', 'A4 paper'], expected: 120, actual: 118 },
-  { label: ['Map dokumen', 'Folders'], expected: 75, actual: 75 },
-  { label: ['Label kemasan', 'Packing labels'], expected: 280, actual: 284 },
-  { label: ['Amplop', 'Envelopes'], expected: 150, actual: 150 },
-  { label: ['Pita perekat', 'Packing tape'], expected: 42, actual: 41 }
+// Standalone BayarKita illustration. All records and dates are fictional.
+const records = [
+  { id: '01', premium: 1250000, due: '2026-12-30', initial: 'review' },
+  { id: '02', premium: 1850000, due: '2027-01-07', initial: 'checked' },
+  { id: '03', premium: 960000, due: '2027-01-12', initial: 'finance' }
 ];
-const cargo = [
-  { ref: 'DEMO-101', stage: 1 }, { ref: 'DEMO-102', stage: 2 },
-  { ref: 'DEMO-103', stage: 0 }, { ref: 'DEMO-104', stage: 3 }
-];
-const stages = [
-  ['Belum diajukan', 'Not submitted'],
-  ['Asuransi diajukan', 'Application submitted'],
-  ['Polis diperiksa', 'Policy reviewed'],
-  ['Permintaan dikirim ke keuangan', 'Request sent to finance']
-];
-const tasks = [
-  ['Ajukan asuransi', 'Submit insurance application'],
-  ['Periksa polis', 'Review the policy'],
-  ['Ajukan pembayaran premi ke tim keuangan', 'Request premium payment from finance'],
-  ['Pengajuan selesai', 'Request submitted']
-];
-const defaults = { stock: stock.map(item => item.actual), cargo: cargo.map(item => item.stage) };
-const values = { stock: [...defaults.stock], cargo: [...defaults.cargo] };
-let mode = location.hash === '#asuransi' ? 'cargo' : 'stock';
+const referenceDate = Date.parse('2026-12-28');
+const shipment = one('#shipment');
+const review = one('#checked');
+const generate = one('#generate');
+const dialog = one('#request-form');
+const statusFilter = one('#filter-pay');
 const notice = one('#lab-notice');
-const download = one('#export');
-const activity = one('#activity');
-const table = one('.workbench table');
+const selected = () => records[shipment.selectedIndex];
+const money = n => n.toLocaleString(localize('id-ID', 'en-US'));
+const amount = n => localize('Rp', 'IDR ') + money(n);
+const dateLabel = date => new Intl.DateTimeFormat(localize('id-ID', 'en-GB'), {
+  year:'numeric', month:'short', day:'numeric', timeZone:'UTC'
+}).format(new Date(date));
+const statusName = item => statusFilter.querySelector('option[value="' + item.status + '"]').textContent;
+const matches = () => records.filter(item => statusFilter.value === 'all' || item.status === statusFilter.value);
 
-function columns() {
-  return mode === 'stock'
-    ? localize(['Barang', 'Stok sistem', 'Stok fisik', 'Selisih'], ['Item', 'On record', 'Counted', 'Difference'])
-    : localize(['Pengiriman', 'Tahap terakhir', 'Tindak lanjut'], ['Shipment', 'Latest stage', 'Next step']);
-}
-function reportRows() {
-  if (mode === 'cargo') {
-    return cargo.map(({ref}, i) => [ref, localize(...stages[values.cargo[i]]), localize(...tasks[values.cargo[i]])]);
-  }
-  return stock.map(({label, expected}, i) => {
-    const n = values.stock[i];
-    return [localize(...label), expected, n, n === null ? null : n - expected];
-  });
-}
-
-function updateSummary() {
-  const items = values[mode];
-  const matched = items.filter((v,i) => mode === 'stock' ? v === stock[i].expected : v === 3).length;
-  const count = matched + ' / ' + items.length;
-  one('#count').textContent = count + ' ' + (mode === 'stock'
-    ? localize('barang sesuai', 'items matched')
-    : localize('permintaan ke keuangan', 'requests sent to finance'));
-  one('.meter div').style.width = 100 * matched / items.length + '%';
-  download.disabled = items.includes(null);
-  notice.textContent = download.disabled
-    ? localize('Isi stok fisik dengan bilangan bulat antara 0 dan 99.999.', 'Enter a whole number between 0 and 99,999 for each count.') : '';
+function fillFields(container, fields) {
+  container.replaceChildren(...fields.map(([label,value]) => {
+    const pair = document.createElement('div');
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    pair.append(dt,dd);
+    return pair;
+  }));
 }
 
-function makeField(i, label) {
-  const field = document.createElement(mode === 'stock' ? 'input' : 'select');
-  field.setAttribute('aria-label', label);
-  if (mode === 'stock') {
-    Object.assign(field, {type:'number', min:'0', max:'99999', step:'1', required:true, inputMode:'numeric'});
-  } else {
-    stages.forEach((stage, index) => field.add(new Option(localize(...stage), index)));
-  }
-  field.value = values[mode][i] ?? '';
-  field.addEventListener(mode === 'stock' ? 'input' : 'change', () => {
-    const valid = field.validity.valid;
-    field.setAttribute('aria-invalid', String(!valid));
-    values[mode][i] = valid ? Number(field.value) : null;
-    const row = field.closest('tr');
-    displayResult(row.lastElementChild, reportRows()[i].at(-1));
-    updateSummary();
-  });
-  return field;
+function policy(item) {
+  return [
+    [localize('Nomor polis','Policy number'), 'POL-DEMO-' + item.id],
+    [localize('Nomor tagihan','Invoice number'), 'INV-DEMO-' + item.id],
+    [localize('Jatuh tempo','Due date'), dateLabel(item.due)]
+  ];
 }
 
-function displayResult(cell, value) {
-  cell.textContent = value === null ? '—' : (mode === 'stock' && value > 0 ? '+' : '') + value;
-  cell.classList.toggle('resolved', mode === 'stock' ? value === 0 : value === localize(...tasks[3]));
+function renderRecord() {
+  const item = selected();
+  fillFields(one('#policy-data'), policy(item));
+  one('#premium').textContent = amount(item.premium);
+  review.checked = item.status !== 'review';
+  review.disabled = item.status === 'finance';
+  generate.disabled = !review.checked;
+  generate.querySelector('span').textContent = ['finance', 'ready'].includes(item.status)
+    ? localize('Lihat formulir', 'View form') : localize('Buat formulir', 'Generate form');
 }
-function renderLab() {
-  const isStock = mode === 'stock';
-  for (const button of all('.lab-switch button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-  }
-  activity.textContent = isStock ? localize('Pemeriksaan stok', 'Stock reconciliation') : localize('Asuransi kargo bijih nikel', 'Nickel ore cargo insurance');
-  one('#instruction').textContent = isStock
-    ? localize('Ubah stok fisik untuk membandingkannya dengan catatan sistem.', 'Edit the counted quantity to compare it with the inventory record.')
-    : localize('Pilih tahap terakhir untuk melihat tindakan berikutnya. Simulasi ini tidak mengirim permintaan atau memproses pembayaran.', 'Choose the latest stage to see the next step. This demo does not send requests or process payments.');
-  table.dataset.mode = mode;
-  const headers = columns();
-  table.tHead.replaceChildren();
-  const heading = table.tHead.insertRow();
-  for (const label of headers) {
-    const th = document.createElement('th');
-    th.scope = 'col';
-    th.textContent = label;
-    heading.append(th);
-  }
-  const body = table.tBodies[0];
-  body.replaceChildren();
-  reportRows().forEach((cells,i) => {
-    const row = body.insertRow();
-    cells.forEach((value,j) => {
+
+const reportRow = item => ['DEMO-' + item.id, item.premium, dateLabel(item.due), statusName(item)];
+const headers = () => all('.workbench th').map(cell => cell.textContent);
+
+function renderLedger() {
+  const rows = matches();
+  const table = one('.workbench tbody');
+  table.replaceChildren();
+  const labels = headers();
+  for (const item of rows) {
+    const row = table.insertRow();
+    reportRow(item).forEach((value, column) => {
       const cell = row.insertCell();
-      cell.dataset.label = headers[j];
-      if (j === cells.length - 2) {
-        cell.append(makeField(i, headers[j] + ' · ' + cells[0]));
-      } else if (j === cells.length - 1) {
-        displayResult(cell, value);
-      } else {
-        cell.textContent = value;
+      cell.dataset.label = labels[column];
+      const span = document.createElement('span');
+      span.textContent = column === 1 ? money(value) : value;
+      if (column === 2 && item.status !== 'finance') {
+        const days = (Date.parse(item.due) - referenceDate) / 86400000;
+        if (days >= 0 && days <= 3) {
+          const reminder = document.createElement('small');
+          reminder.textContent = localize(days + ' hari lagi', 'Due in ' + days + ' days');
+          span.append(reminder);
+        }
       }
+      if (column === 3) span.className = 'stage-tag';
+      cell.append(span);
     });
-  });
-  updateSummary();
-}
-
-all('.lab-switch button').forEach(button => button.addEventListener('click', () => {
-  if (button.dataset.mode === mode) return;
-  mode = button.dataset.mode;
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.hash = mode === 'cargo' ? 'asuransi' : 'stok';
-    history.replaceState(null, '', url);
   }
-  renderLab();
-}));
+  one('#counter').textContent = rows.length
+    ? localize(rows.length + ' dari 3 pengajuan', rows.length + ' of 3 requests')
+    : localize('Tidak ada pengajuan dengan status ini.', 'No requests match this status.');
+  one('#export').disabled = !rows.length;
+  notice.textContent = '';
+}
+function renderPayments() {
+  renderRecord();
+  renderLedger();
+}
+function resetPayments() {
+  records.forEach(item => item.status = item.initial);
+  shipment.selectedIndex = 0;
+  statusFilter.value = 'all';
+  renderPayments();
+}
+shipment.addEventListener('change', renderRecord);
+review.addEventListener('change', () => {
+  selected().status = review.checked ? 'checked' : 'review';
+  renderPayments();
+});
+statusFilter.addEventListener('change', renderLedger);
+generate.addEventListener('click', () => {
+  const item = selected();
+  if (!review.checked) return;
+  if (item.status !== 'finance') item.status = 'ready';
+  fillFields(one('#fields'), [
+    [localize('Nomor formulir', 'Form number'), 'FORM-DEMO-' + item.id],
+    [localize('Tujuan', 'Recipient'), localize('Tim keuangan', 'Finance team')],
+    [localize('Pengiriman', 'Shipment'), 'DEMO-' + item.id],
+    [localize('Kargo', 'Cargo'), localize('Bijih nikel', 'Nickel ore')],
+    ...policy(item)
+  ]);
+  one('#form-amount').textContent = amount(item.premium);
+  renderPayments();
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+one('#print-form').addEventListener('click', () => window.print());
 one('#reset-demo').addEventListener('click', () => {
-  values[mode] = [...defaults[mode]];
-  renderLab();
+  resetPayments();
   notice.textContent = localize('Data contoh dipulihkan.', 'Example data restored.');
 });
-download.addEventListener('click', () => {
+one('#export').addEventListener('click', () => {
   try {
-    const title = localize('Simulasi · ', 'Demo · ') + activity.textContent;
-    exportWorkbook(title, columns(), reportRows(), mode);
-    notice.textContent = localize('Laporan Excel dibuat dari data simulasi.', 'Excel report created from the fictional records.');
+    exportWorkbook(localize('BayarKita · Simulasi premi · Data fiktif', 'BayarKita · Premium demo · Fictional data'),
+      headers(), matches().map(reportRow));
+    notice.textContent = localize('Laporan Excel dibuat sesuai filter.', 'Excel report created with the selected filter.');
   } catch {
-    notice.textContent = localize('Unduhan gagal. Muat ulang halaman dan coba lagi.', 'Download failed. Reload the page and try again.');
+    notice.textContent = localize('Laporan gagal dibuat. Muat ulang halaman dan coba lagi.', 'Unable to generate the report. Reload the page and retry.');
   }
 });
-document.addEventListener('portfolio-language', renderLab);
-renderLab();
+document.addEventListener('portfolio-language', renderPayments);
+resetPayments();

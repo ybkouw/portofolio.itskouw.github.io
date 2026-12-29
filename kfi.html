@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="Customs Document Monitoring System — Sofyar Angkouw">Sistem Monitoring Dokumen Pabean — Sofyar Angkouw</title>
-  <meta name="description" content="Studi kasus pengembangan aplikasi web untuk memantau dokumen pabean, respons CEISA, dan tindak lanjut pengajuan lintas tahun di PT Kalimantan Ferro Industry.">
+  <meta name="description" content="Dari rekap Excel pada 2024 ke aplikasi web Google Apps Script pada Desember 2026. Studi kasus pemantauan dokumen pabean di PT Kalimantan Ferro Industry.">
   <meta name="theme-color" content="#fcf8f1">
   <script>
     try {
@@ -14,9 +14,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="app.js?v=3"></script>
-  <script defer src="monitor.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="app.js?v=4"></script>
+  <script defer src="monitor.js?v=4"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -60,8 +60,8 @@
       <div class="story">
         <div class="category" data-en="Case study · PT Kalimantan Ferro Industry">Studi kasus · PT Kalimantan Ferro Industry</div>
         <h1 id="title" data-en="Customs Document Monitoring System">Sistem Monitoring Dokumen Pabean</h1>
-        <p data-en="A declaration filed in December may be registered in January. Which year should it appear in, and how can the team find the original submission?">Dokumen yang diajukan pada Desember bisa terdaftar pada Januari. Dokumen itu masuk laporan tahun berapa, dan bagaimana tim bisa menemukan pengajuan awalnya?</p>
-        <p data-en="I built a web app that keeps both dates in one record. The team can track BC 2.0, 2.3, 3.0 and 4.0 declarations from the first draft through the latest customs response.">Saya membangun aplikasi web yang menyimpan kedua tanggal dalam satu catatan. Tim bisa memantau dokumen BC 2.0, 2.3, 3.0, dan 4.0 sejak draf dibuat hingga respons terakhir Bea Cukai.</p>
+        <p data-en="In 2024, I took the initiative to create a customs register in Microsoft Excel. When a document changed status, the update sometimes went unrecorded.">Pada 2024, saya mulai merekap dokumen pabean di Microsoft Excel atas inisiatif sendiri. Saat status dokumen berubah, pembaruan di Excel kadang terlewat.</p>
+        <p data-en="I built a web app using Google Apps Script to make each document’s status easier to read and update. The team uses the app daily, and I continue to develop it.">Agar status setiap dokumen lebih mudah dibaca dan diperbarui, saya mengembangkan aplikasi web secara mandiri dengan Google Apps Script. Aplikasi ini digunakan setiap hari dan masih saya kembangkan.</p>
           <div class="tools" aria-label="Teknologi" data-label="Technologies">
             <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span>
           </div>
@@ -87,35 +87,31 @@
           <p class="hint" data-en="Select a record to view its history or preview a reminder.">Pilih dokumen untuk melihat riwayat atau contoh pengingat.</p>
         </div>
     </section>
-    <section class="example" aria-labelledby="year-title">
-      <div class="category" data-en="Example · SIM-001 · Fictional data">Contoh · SIM-001 · Data fiktif</div>
-      <h2 id="year-title" data-en="Two years, one document">Satu dokumen, dua tahun</h2>
+    <section class="example" id="perjalanan" aria-labelledby="year-title">
+      <div class="category" data-en="Project timeline">Perjalanan proyek</div>
+      <h2 id="year-title" data-en="From Excel to a web app">Dari Excel ke aplikasi web</h2>
       <ol class="year-flow">
-        <li><span data-en="Submitted">Pengajuan</span><strong data-en="31 Dec 2025">31 Des 2025</strong><p data-en="The submission date stays in the document history.">Tanggal pengajuan tetap tersimpan di riwayat dokumen.</p></li>
-        <li><span data-en="Registered">Pendaftaran</span><strong>2 Jan 2026</strong><p data-en="The CEISA response matches the submission number.">Sistem mencocokkan respons CEISA dengan nomor aju.</p></li>
-        <li><span data-en="Reporting year">Tahun laporan</span><strong>2026</strong><p data-en="The registration date determines the year in the report.">Dokumen masuk ke laporan sesuai tahun pendaftaran.</p></li>
+        <li><span data-en="First version">Rekap awal</span><strong>2024</strong><p data-en="I created an Excel register to record customs declarations and their status.">Saya membuat rekap di Excel untuk mencatat dokumen pabean dan status pengajuannya.</p></li>
+        <li><span data-en="Daily record keeping">Pemantauan dokumen</span><strong>2025</strong><p data-en="I continued maintaining the register in Excel. Status changes still had to be entered manually.">Saya melanjutkan rekap di Excel. Setiap perubahan status masih perlu dicatat secara manual.</p></li>
+        <li><span data-en="Web app rollout">Penerapan aplikasi web</span><strong data-en="Early Dec 2026">Awal Des 2026</strong><p data-en="I turned the register into a Google Apps Script web app that three departments now use.">Saya mengembangkan rekap tersebut menjadi aplikasi web berbasis Google Apps Script yang kini digunakan tiga departemen.</p></li>
       </ol>
     </section>
     <section class="steps">
-      <h2 data-en="How the team uses the app">Cara tim menggunakan aplikasi</h2>
+      <h2 data-en="Project scope">Cakupan proyek</h2>
       <div class="step">
-        <div class="step-head"><span aria-hidden="true">01</span><h3 data-en="Reviewing CEISA responses">Memeriksa respons CEISA</h3></div>
-        <p data-en="The app looks up the submission number first. If it is missing, it checks the registration number and date. When several records match, the team reviews them before selecting one.">Sistem mencari dokumen berdasarkan nomor aju. Jika nomor aju tidak tersedia, sistem memeriksa nomor dan tanggal pendaftaran. Jika ada beberapa dokumen yang cocok, tim perlu memeriksanya sebelum memilih dokumen yang tepat.</p>
+        <div class="step-head"><span aria-hidden="true">01</span><h3 data-en="Records covered">Data yang dikelola</h3></div>
+        <p data-en="The register covers more than 600 customs documents for 2024–2026. I also keep historical records from 2022 and 2023 for reference.">Rekap periode 2024–2026 mencakup lebih dari 600 dokumen pabean. Saya juga menyimpan arsip 2022 dan 2023 sebagai referensi untuk menelusuri transaksi terdahulu.</p>
       </div>
       <div class="step">
-        <div class="step-head"><span aria-hidden="true">02</span><h3 data-en="Following up on documents">Menindaklanjuti dokumen</h3></div>
-        <p data-en="Unsubmitted drafts remain visible after the new year. The team can prepare WhatsApp reminders for outstanding drafts, final invoice revisions or upcoming arrivals and review them in Indonesian, English or Mandarin.">Draf yang belum diajukan tetap terlihat setelah pergantian tahun. Tim dapat menyiapkan pesan WhatsApp untuk mengingatkan rekan kerja tentang draf, revisi faktur akhir, atau perkiraan kedatangan barang. Pesan dapat ditinjau dalam bahasa Indonesia, Inggris, atau Mandarin.</p>
+        <div class="step-head"><span aria-hidden="true">02</span><h3 data-en="Daily use">Penggunaan harian</h3></div>
+        <p data-en="A group of 3–5 people across Purchasing, Import and Export, and Finance uses the app daily to track BC 2.0, 2.3, 3.0 and 4.0 declarations.">Aplikasi ini digunakan setiap hari oleh 3–5 orang dari Purchasing, Ekspor-Impor, dan Finance untuk memantau dokumen BC 2.0, 2.3, 3.0, dan 4.0.</p>
       </div>
       <div class="step">
-        <div class="step-head"><span aria-hidden="true">03</span><h3 data-en="Preparing reports">Menyiapkan laporan</h3></div>
-        <p data-en="The team can import Excel files, filter declarations by status and update multiple records together. The resulting data can be exported to Excel for reporting.">Tim dapat mengimpor data dari Excel, memfilter dokumen berdasarkan status, lalu memperbarui beberapa catatan sekaligus. Hasilnya bisa diekspor kembali ke Excel untuk pelaporan.</p>
+        <div class="step-head"><span aria-hidden="true">03</span><h3 data-en="Example workflows">Contoh alur kerja</h3></div>
+        <p data-en="Select a record in the demo to explore a sample CEISA customs response history or preview reminders in three languages. The demo uses fictional data and illustrates features still in development.">Pilih dokumen pada demo untuk melihat contoh riwayat respons Bea Cukai di CEISA atau pratinjau pengingat dalam tiga bahasa. Demo menggunakan data fiktif dan menggambarkan fitur yang masih dikembangkan.</p>
       </div>
     </section>
-    <div class="takeaway">
-      <h2 data-en="What changes for the team">Manfaat bagi tim</h2>
-      <p data-en="The team can trace the original submission from the report, see which drafts still need action and review a reminder before sharing it.">Dari laporan tahun berjalan, tim bisa menelusuri tanggal pengajuan awal, memeriksa draf yang masih tertunda, dan meninjau isi pengingat sebelum membagikannya.</p>
-    </div>
-    <div class="related"><a class="text-link case-link" href="bento.html"><span data-en="Bento Group final project">Tugas akhir Bento Group</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="related"><a class="text-link case-link" href="bayarkita.html"><span data-en="Next project · BayarKita">Proyek berikutnya · BayarKita</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </main>
   <footer id="kontak">
     <div class="wrap">

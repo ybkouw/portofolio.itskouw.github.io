@@ -44,7 +44,7 @@ function setLanguage(lang) {
     link.href = link.dataset.path.replace('.html', localize('.html', '.html?lang=en'));
   }
   for (const link of all('[data-pdf]')) {
-    link.href = 'cv/CV-Sofyar-Angkouw-' + lang.toUpperCase() + '.pdf';
+    link.href = 'cv/CV-Sofyar-Angkouw-' + lang.toUpperCase() + '.pdf?v=4';
     link.title = localize('Unduh CV', 'Download CV');
   }
   one('.email [role=status]').textContent = '';
@@ -130,7 +130,7 @@ if (reader) {
     sheet.scrollTo(0, 0);
   }
   one('#view-cv').addEventListener('click', () => {
-    image.src = 'cv/preview-' + language.toUpperCase() + '.png';
+    image.src = 'cv/preview-' + language.toUpperCase() + '.png?v=4';
     reader.showModal();
     setZoom(false);
   });
@@ -177,7 +177,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   });
-  for (const section of all('.numbers, .about, .project, .step, .lab-link, .background')) {
+  for (const section of all('.numbers, .about, .project, .step, .background')) {
     if (section.getBoundingClientRect().top >= innerHeight) reveal.observe(section);
   }
 }

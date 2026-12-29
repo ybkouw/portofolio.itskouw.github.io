@@ -1,7 +1,7 @@
 'use strict';
 
 // A single-sheet XLSX report. All data stays in the browser.
-function exportWorkbook(title, headers, rows, mode) {
+function exportWorkbook(title, headers, rows) {
   const ns = 'http://schemas.openxmlformats.org/';
   const main = ns + 'spreadsheetml/2006/main';
   const rel = ns + 'officeDocument/2006/relationships';
@@ -9,7 +9,7 @@ function exportWorkbook(title, headers, rows, mode) {
   const columns = 'ABCD';
   const xml = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const last = columns[headers.length - 1];
-  const widths = mode === 'stock' ? [30,19,19,18] : [20,40,50];
+  const widths = [24,22,26,32];
   const columnTags = widths.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
   const lines = [[title], headers, ...rows].map((values,i) => {
     const n = i + 1;
@@ -18,8 +18,7 @@ function exportWorkbook(title, headers, rows, mode) {
       const style = i === 0 ? 1 : i === 1 ? 2 : i % 2 === 0 ? 3 : 0;
       const cell = `<c r="${ref}" s="${style}"`;
       if (typeof value === 'number') {
-        const formula = mode === 'stock' && j === 3 ? `<f>C${n}-B${n}</f>` : '';
-        return `${cell}>${formula}<v>${value}</v></c>`;
+        return `${cell}><v>${value}</v></c>`;
       }
       return `${cell} t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
     }).join('');
@@ -58,7 +57,7 @@ function exportWorkbook(title, headers, rows, mode) {
   const parts = Object.fromEntries(Object.entries(files).map(([path,body]) => [path, fflate.strToU8(body)]));
   const blob = new Blob([fflate.zipSync(parts)], {type:office + 'sheet'});
   const link = document.createElement('a');
-  link.download = 'Demo-' + mode + '.xlsx';
+  link.download = 'BayarKita-Demo.xlsx';
   link.href = URL.createObjectURL(blob);
   document.body.append(link);
   link.click();
