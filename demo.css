@@ -1,0 +1,132 @@
+/* Standalone portfolio demos. Keep the two working interfaces separate from the site theme. */
+.project:has(.app-demo){grid-template-columns:1fr;gap:32px}
+.project:has(.app-demo) .story{max-width:920px}
+.project:has(.app-demo) .story p{max-width:79ch}
+.app-demo,#request-form,#demo{
+ --navy:#103459;--ink:#0f2344;--body:#425c78;--muted:#4a617e;--panel:#fff;--paper:white;
+ --accent:#135aad;--wash:#eaf4ff;--line:#dce5f0;--deep:#0f2f57;
+ color-scheme:light;letter-spacing:normal;color:var(--ink);
+ font:500 14px/1.45 'DM Sans',system-ui,sans-serif
+}
+.app-demo{container:app / inline-size;width:100%;min-width:0;background:#f4f7fb;border:1px solid #cedaea;border-radius:17px;overflow:hidden}
+.app-demo [hidden]{display:none!important}
+.demo-shell{display:grid;grid-template-columns:clamp(184px,21cqw,248px) minmax(0,1fr);min-height:505px}
+.demo-rail{color:#d8e8fa;background:linear-gradient(165deg,#102f5d,#081e3d 90%);display:flex;flex-direction:column;gap:15px;padding:0 14px 20px}
+.rail-title{margin:0 7px;border-bottom:1px solid #a3cdf933;padding:23px 0;line-height:1.18}
+.rail-title strong{color:#fff;font-weight:800;font-size:18px;letter-spacing:-.5px}
+.rail-title strong span{color:#78dcff}
+.rail-title small,.rail-company,.demo-nav small{display:block;color:#aec9eb;font-size:12px;font-weight:500;margin-top:3px}
+.rail-company{margin:auto 6px 0;font-size:11px;line-height:1.45}
+.demo-nav{display:grid;gap:6px}
+.demo-nav>strong{font:700 10px/1.3 'DM Sans',sans-serif;letter-spacing:1.4px;margin:16px 10px 5px;text-transform:uppercase;color:#a2c5e7}
+.demo-nav button{display:flex;gap:10px;align-items:center;color:#d7e9ff;border-radius:10px;min-height:44px;padding:10px;text-align:left}
+.demo-nav button svg{width:19px;height:19px;flex-shrink:0;color:#acd2f6}
+.demo-nav button b{font-size:14px;font-weight:650;line-height:1.24}
+.demo-nav button em{font:600 12px/22px 'DM Sans',sans-serif;text-align:center;width:22px;background:#ffffff1a;margin-left:auto;border-radius:6px}
+.demo-nav button:hover{background:#ffffff13}
+.demo-nav button[aria-pressed=true]{background:linear-gradient(115deg,#235cb1,#1854a0);color:white}
+.demo-nav button[aria-pressed=true] small,.demo-nav button[aria-pressed=true] svg{color:#caf1ff}
+.demo-nav button:focus-visible{outline:2px solid #92defb}
+.demo-core{min-width:0}
+.demo-bar,.desk-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.demo-bar{min-height:69px;background:white;border-bottom:1px solid var(--line);padding:10px 3.5%}
+.app-demo input[type=search],.app-demo select{font-size:14px;border:1px solid #d6e1ec;border-radius:9px;min-height:39px;height:40px}
+.app-demo input[type=search]{background:#f3f7fc}
+.demo-bar .search-field{width:min(55%,405px);min-width:0;position:relative}
+.sandbox-note{font-size:12px;color:#305473;font-weight:650;white-space:nowrap}
+.desk{padding:23px 3.5% 25px}
+.desk-title{margin:0 0 18px}
+.desk-title h4,#demo h2,#request-form h2{font:750 clamp(22px,3cqw,30px)/1.23 'DM Sans',sans-serif;letter-spacing:-.65px;color:#10294a;margin:0}
+.demo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}
+.demo-stats div,.doc-list,.app-demo .workbench,.app-demo .invoice-sample{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #0d386805}
+.demo-stats div{padding:14px 18px;font-size:13px;font-weight:600;color:#466281}
+.demo-stats strong{display:block;color:var(--navy);font-size:28px;line-height:1.15;margin-top:6px}
+.demo-stats div:nth-child(2) strong{color:#087859}
+.demo-stats div:last-child strong{color:#90580b}
+.doc-head,.doc-list .record-list button{display:grid;align-items:center;padding:11px 18px;gap:14px;grid-template-columns:1fr 1fr 1.15fr 10px;color:var(--navy);font-size:14px}
+.doc-head{background:#eff4fa;color:#485d77;font-size:13px;font-weight:700}
+.doc-list .record-list button:hover{background:#f1f8ff}
+.doc-list .record-list button span:last-child,.app-state,.app-demo .stage-tag{font-size:12px;font-weight:650;background:#e2f7f1;color:#00654f;padding:5px 9px;border-radius:8px}
+.doc-list .record-list [data-group=reminder] span:last-child{background:#fff3db;color:#8b5111}
+.doc-list .hint,.doc-list #empty{padding:14px 18px;font-size:13px}
+.payments .demo-rail{background:#0b2342}
+.payments .rail-title strong{font-size:25px;letter-spacing:-.65px}
+.payments .rail-title strong span{color:#69ceff}
+.payments .rail-title small{font-size:10px;color:#c5d7ec}
+.payments .demo-nav button[aria-pressed=true]{background:#134575;box-shadow:inset 3px 0 #52c8ff}
+.app-demo .invoice-body{padding:18px 23px}
+.app-demo .invoice-sample dl{margin:12px 0}
+.app-demo .invoice-sample dl div{padding:6px 0}
+.app-demo .invoice-sample :is(dt,dd),.app-demo .invoice-total span,.app-demo .confirm,.app-demo .policy-picker{font-size:14px}
+.app-demo .invoice-total{padding-top:14px}
+.app-demo .invoice-total strong{font:750 23px/1.15 'DM Sans',sans-serif;color:#074d86}
+.app-demo .confirm{margin:13px 0 10px;min-height:31px}
+.app-demo .ink-button,#request-form .ink-button{background:#036bad;border-radius:9px;min-height:42px;color:white;font-size:14px}
+.app-demo .ink-button:not(:disabled):hover,#request-form .ink-button:hover{background:#064979}
+.app-demo .workbench{--inset:19px}
+.app-demo .workbench :is(th,td),.app-demo .lab-actions{font-size:14px}
+.app-demo .workbench .open-policy{font-weight:750;color:#045eab;text-decoration:underline;text-underline-offset:3px;min-height:29px}
+.demo-date{color:var(--muted);margin:12px 1px 0;font-size:13px}
+#demo,#request-form{background:#fff;border-radius:18px;padding:26px}
+#demo .category,#request-form .category{color:#145896;letter-spacing:1px}
+#demo .demo-header,#request-form .demo-header{border-bottom:1px solid var(--line);padding-bottom:17px}
+#demo #context,#request-form p{font-size:15px}
+#request-form .invoice-total strong{font:700 24px/1.2 'DM Sans',sans-serif}
+@container app (max-width:790px){
+ .demo-shell{grid-template-columns:minmax(0,1fr);min-height:0}
+ .demo-rail{gap:11px;padding:15px 15px 12px}
+ .rail-company,.rail-title br,.rail-title small,.demo-nav button small,.demo-nav>strong,.demo-nav button em{display:none}
+ .rail-title{margin:0;padding:0;border:none}
+ .rail-title strong{font-size:16px;letter-spacing:.1px}
+ .rail-title strong span:before{content:' '}
+ .payments .rail-title strong span:before{content:''}
+ .demo-nav{display:flex;flex-wrap:wrap;gap:4px}
+ .demo-nav button{padding:8px 12px;min-height:39px;border-radius:8px}
+ .demo-nav button b{font-size:13px}
+ .demo-nav button:not(:first-child) svg{display:none}
+ .payments .demo-nav button svg{display:block}
+ .demo-bar{min-height:58px}
+ .demo-stats div{padding:12px}
+ .desk{padding:17px 3%}
+ .app-demo .workbench td{font-size:13px}
+}
+@container app (max-width:560px){
+ .demo-rail{padding:14px 10px 11px}
+ .rail-title{margin-left:3px}
+ .customs .demo-nav{display:grid;grid-template-columns:.7fr repeat(4,1fr);gap:2px}
+ .customs .demo-nav button:first-child b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .demo-nav button{justify-content:center;white-space:nowrap;padding:7px 3px;gap:6px}
+ .demo-nav button b{font-size:clamp(10.5px,3.3cqw,13px)}
+ .demo-nav button svg{width:16px;height:16px}
+ .payments .demo-nav button{flex:1;padding:8px 3px}
+ .demo-bar{padding:10px 3%;gap:9px}
+ .demo-bar .search-field{flex:1}
+ .app-demo input[type=search],.app-demo select{font-size:12px}
+ .desk-title{gap:5px;margin-bottom:14px}
+ .desk-title h4{font-size:clamp(17px,5cqw,22px)}
+ .sandbox-note{font-size:11px}
+ .demo-stats{gap:6px;margin-bottom:12px}
+ .demo-stats div{font-size:clamp(10px,2.8cqw,12px);padding:11px 8px;display:flex;flex-direction:column;justify-content:space-between;border-radius:10px}
+ .demo-stats strong{font-size:22px}
+ .doc-head,.doc-list .record-list button{grid-template-columns:1fr 1fr 1.75fr 7px;gap:6px;padding:10px;font-size:clamp(11px,3.1cqw,14px)}
+ .doc-list .record-list button span:last-child,.app-state{font-size:clamp(10.5px,3cqw,12px);padding:4px 6px}
+ .doc-list .hint,.doc-list #empty{padding:12px;font-size:12px}
+ .app-demo .invoice-body{padding:14px}
+ .app-demo .invoice-sample :is(dt,dd),.app-demo .invoice-total span,.app-demo .confirm,.app-demo .policy-picker,.app-demo .invoice-body .hint{font-size:13px}
+ .app-demo .invoice-total strong{font-size:20px}
+ .app-demo .workbench{--inset:13px}
+ .app-demo .workbench header{padding:12px var(--inset);gap:9px}
+ .app-demo .lab-actions{font-size:12px}
+}
+@container app (max-width:346px){
+ .demo-bar{display:grid;grid-template-columns:1fr;gap:5px}
+ .demo-bar .search-field{width:100%}
+ .demo-nav button svg{display:none!important}
+ .customs .demo-nav button:first-child svg{display:block!important}
+ .demo-bar .sandbox-note{order:-1}
+ .app-demo .invoice-sample dl div{gap:5px}
+ .doc-head,.doc-list .record-list button{padding-inline:6px;gap:5px}
+ .desk-title{flex-wrap:wrap}
+}
+#bayarkita.project .story{grid-column:1;grid-row:auto}
+.doc-head span:last-child{justify-self:end}

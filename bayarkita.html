@@ -82,13 +82,18 @@
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="demo.css?v=1">
   <script defer src="app.js?v=8"></script>
   <script defer src="assets/vendor/fflate-0.8.2.min.js"></script>
   <script defer src="laporan.js?v=4"></script>
-  <script defer src="simulasi.js?v=4"></script>
+  <script defer src="simulasi.js?v=5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="shield-app" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="wallet-app" viewBox="0 0 24 24"><path d="M4 6l13-4v4M21 10V7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16v-4"/><rect x="14" y="11" width="8" height="5" rx="1"/></symbol>
+    <symbol id="search-app" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
@@ -131,9 +136,22 @@
           <p data-en="I built BayarKita independently to prepare premium payment request forms and track the status of each request.">Saya mengembangkan BayarKita secara mandiri untuk menyiapkan formulir pengajuan pembayaran premi dan memantau status setiap pengajuan.</p>
         <div class="tools" aria-label="Teknologi" data-label="Technologies"><span>Google Apps Script</span><span>Google Sheets</span></div>
       </div>
-      <div class="invoice-sample" id="demo-bayarkita">
-        <div class="panel-top"><strong data-en="Premium payment request">Pengajuan premi</strong><span data-en="Demo · Fictional data">Demo · Data fiktif</span></div>
-        <div class="invoice-body">
+      <div class="app-demo payments" id="demo-bayarkita" role="group" aria-label="Demo BayarKita" data-label="BayarKita demo">
+          <div class="demo-shell">
+            <div class="demo-rail">
+              <div class="rail-title"><strong>Bayar<span>Kita</span></strong><small>PT Kalimantan Ferro Industry</small></div>
+              <div class="demo-nav" role="group" aria-label="Menu BayarKita" data-label="BayarKita menu"><button type="button" data-tab="policy" aria-pressed="false"><svg aria-hidden="true"><use href="#shield-app"/></svg><b><span data-en="Policy requests">Pengajuan polis</span></b></button><button type="button" data-tab="ledger" aria-pressed="false"><svg aria-hidden="true"><use href="#wallet-app"/></svg><b><span data-en="Payment center">Pusat pembayaran</span></b></button></div>
+              <small class="rail-company"><span data-en="Payment Management">Manajemen Pembayaran</span></small>
+            </div>
+            <div class="demo-core">
+              <div class="demo-bar">
+                <label class="search-field"><svg aria-hidden="true"><use href="#search-app"/></svg><input id="pay-search" type="search" aria-label="Cari polis atau tagihan" data-label="Search policy or invoice" placeholder="Cari polis atau tagihan"></label>
+                <span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span>
+              </div>
+              <div class="desk">
+                <div id="policy-pane">
+                  <div class="desk-title"><h4 data-en="Policy requests">Pengajuan polis</h4><strong class="app-state"></strong></div>
+                  <div class="invoice-sample"><div class="invoice-body">
           <label class="policy-picker"><span data-en="Select a shipment">Pilih pengiriman</span>
             <select id="shipment" aria-controls="policy-data">
               <option value="0" data-en="DEMO-01 · Nickel ore">DEMO-01 · Bijih nikel</option>
@@ -146,27 +164,11 @@
           <label class="confirm"><input id="checked" type="checkbox"><span data-en="I have checked the sample policy and invoice.">Saya sudah memeriksa contoh polis dan tagihan.</span></label>
           <button class="button ink-button" type="button" id="generate" disabled aria-haspopup="dialog" aria-controls="request-form"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="Generate form">Buat formulir</span></button>
           <p class="hint" data-en="This demo only creates a sample form. It does not send requests or make payments.">Demo hanya membuat formulir contoh. Tidak ada pengajuan yang dikirim atau pembayaran yang diproses.</p>
-        </div>
-      </div>
-    </section>
-    <section class="change" aria-label="Alur kerja" data-label="Workflow">
-      <div>
-        <div class="category"><span data-en="Before submission">Sebelum pengajuan</span></div>
-        <h3 data-en="Policy and invoice">Polis dan tagihan</h3>
-        <p data-en="After applying for insurance, I review the policy and premium invoice for the same shipment.">Setelah mengajukan asuransi, saya memeriksa rincian polis dan tagihan premi untuk pengiriman yang sama.</p>
-      </div>
-      <div class="bridge"><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-      <div>
-        <div class="category"><span data-en="Output from BayarKita">Hasil di BayarKita</span></div>
-        <h3 data-en="A form ready for review">Formulir siap diperiksa</h3>
-        <p data-en="BayarKita fills in the form using the details I checked. I review it and submit the request to Finance. My department manager can track its status.">BayarKita mengisi formulir dari data yang sudah saya periksa. Saya meninjau hasilnya dan mengajukan pembayaran ke Finance. Manajer dapat melihat statusnya.</p>
-      </div>
-    </section>
-    <section class="ledger" aria-labelledby="ledger-heading">
-      <div class="category" data-en="Manager view · Fictional data">Tampilan manajer · Data fiktif</div>
-      <h2 id="ledger-heading" data-en="Request status">Status pengajuan</h2>
-      <p data-en="The demo uses 28 December 2026 as its reference date. Reminders highlight premiums due within three days.">Simulasi ini menggunakan 28 Desember 2026 sebagai tanggal acuan. Pengingat menandai premi yang jatuh tempo dalam tiga hari ke depan.</p>
-      <div class="workbench">
+        </div></div>
+                </div>
+                <div id="ledger-pane" hidden>
+                  <div class="desk-title"><h4 id="ledger-heading" data-en="Payment center">Pusat pembayaran</h4></div>
+                  <div class="workbench">
         <header>
           <label class="policy-picker">
             <span data-en="Filter by status">Filter status</span>
@@ -194,6 +196,25 @@
           <span id="counter" aria-live="polite"></span>
         </div>
         <p id="lab-notice" role="status"></p>
+      </div>
+                  <p class="demo-date" data-en="The reference date for these sample reminders is 28 December 2026.">Tanggal acuan pengingat pada demo ini adalah 28 Desember 2026.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    <section class="change" aria-label="Alur kerja" data-label="Workflow">
+      <div>
+        <div class="category"><span data-en="Before submission">Sebelum pengajuan</span></div>
+        <h3 data-en="Policy and invoice">Polis dan tagihan</h3>
+        <p data-en="After applying for insurance, I review the policy and premium invoice for the same shipment.">Setelah mengajukan asuransi, saya memeriksa rincian polis dan tagihan premi untuk pengiriman yang sama.</p>
+      </div>
+      <div class="bridge"><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+      <div>
+        <div class="category"><span data-en="Output from BayarKita">Hasil di BayarKita</span></div>
+        <h3 data-en="A form ready for review">Formulir siap diperiksa</h3>
+        <p data-en="BayarKita fills in the form using the details I checked. I review it and submit the request to Finance. My department manager can track its status.">BayarKita mengisi formulir dari data yang sudah saya periksa. Saya meninjau hasilnya dan mengajukan pembayaran ke Finance. Manajer dapat melihat statusnya.</p>
       </div>
     </section>
     <section class="steps pay-features">

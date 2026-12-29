@@ -84,19 +84,42 @@ const search = one('#search');
 const filter = one('#status');
 const messageLanguage = one('#message-language');
 let currentRecord;
+let activeType = 'all';
+const typeButtons = all('.customs [data-tab]');
+typeButtons.forEach(button => button.addEventListener('click', () => {
+  activeType = button.dataset.tab;
+  search.value = '';
+  filter.value = 'all';
+  renderRecords();
+}));
 
 function renderRecords() {
   search.placeholder = search.getAttribute('aria-label');
   const normalize = text => text.toLowerCase().replace(/[.\s-]/g, '');
   const query = normalize(search.value);
+  typeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === activeType)));
+  one('#monitor-title').textContent = activeType === 'all' ? localize('Ringkasan','Overview') : 'BC ' + activeType;
   const matches = examples.filter(record => {
+    if (activeType !== 'all' && record.type !== 'BC ' + activeType) return false;
     const group = record.message ? 'reminder' : 'history';
     return (filter.value === 'all' || filter.value === group) &&
       [record.id, record.type].some(text => normalize(text).includes(query));
   });
+  const waiting = matches.filter(r => r.message).length;
+  const figures = [[localize('Dokumen', 'Records'), matches.length],
+    [localize('Riwayat CEISA','CEISA history'), matches.length - waiting],
+    [localize('Pengingat', 'Reminders'), waiting]];
+  one('.demo-stats').replaceChildren(...figures.map(([title,count]) => {
+    const item = document.createElement('div');
+    const amount = document.createElement('strong');
+    amount.textContent = count;
+    item.append(title, amount);
+    return item;
+  }));
   one('#records').replaceChildren(...matches.map(record => {
     const button = document.createElement('button');
     button.type = 'button';
+    button.dataset.group = record.message ? 'reminder' : 'history';
     button.setAttribute('aria-haspopup', 'dialog');
     for (const text of [record.type, record.id, localize(...record.status)]) {
       const label = document.createElement('span');
@@ -107,7 +130,7 @@ function renderRecords() {
     return button;
   }));
   one('#empty').hidden = matches.length > 0;
-  one('.hint').hidden = matches.length === 0;
+  one('.customs .hint').hidden = matches.length === 0;
 }
 
 function showMessage() {
@@ -144,7 +167,8 @@ function showRecord(record) {
 search.addEventListener('input', renderRecords);
 filter.addEventListener('change', renderRecords);
 messageLanguage.addEventListener('change', showMessage);
-one('.clear').addEventListener('click', () => {
+one('#empty .clear').addEventListener('click', () => {
+  activeType = 'all';
   search.value = '';
   filter.value = 'all';
   renderRecords();

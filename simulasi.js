@@ -20,7 +20,30 @@ const dateLabel = date => new Intl.DateTimeFormat(localize('id-ID', 'en-GB'), {
   year:'numeric', month:'short', day:'numeric', timeZone:'UTC'
 }).format(new Date(date));
 const statusName = item => statusFilter.querySelector('option[value="' + item.status + '"]').textContent;
-const matches = () => records.filter(item => statusFilter.value === 'all' || item.status === statusFilter.value);
+const paySearch = one('#pay-search');
+const payTabs = all('.payments [data-tab]');
+function openPaymentTab(tab) {
+  payTabs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === tab)));
+  one('#ledger-pane').hidden = tab !== 'ledger';
+  one('#policy-pane').hidden = tab !== 'policy';
+}
+payTabs.forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.tab === 'policy') {
+    paySearch.value = '';
+    renderLedger();
+  }
+  openPaymentTab(button.dataset.tab);
+}));
+const matches = () => records.filter(item => {
+  const q = paySearch.value.toLowerCase().replace(/[.\s-]/g, '');
+  const found = ['demo','poldemo','invdemo'].some(prefix => (prefix + item.id).includes(q));
+  return found && (statusFilter.value === 'all' || statusFilter.value === item.status);
+});
+paySearch.addEventListener('input', () => {
+  openPaymentTab('ledger');
+  statusFilter.value = 'all';
+  renderLedger();
+});
 
 function fillFields(container, fields) {
   container.replaceChildren(...fields.map(([label,value]) => {
@@ -44,6 +67,7 @@ function policy(item) {
 
 function renderRecord() {
   const item = selected();
+  one('.app-state').textContent = statusName(item);
   fillFields(one('#policy-data'), policy(item));
   one('#premium').textContent = amount(item.premium);
   review.checked = item.status !== 'review';
@@ -66,7 +90,17 @@ function renderLedger() {
     reportRow(item).forEach((value, column) => {
       const cell = row.insertCell();
       cell.dataset.label = labels[column];
-      const span = document.createElement('span');
+      const span = document.createElement(column === 0 ? 'button' : 'span');
+      if (column === 0) {
+        span.className = 'open-policy';
+        span.addEventListener('click', () => {
+          shipment.selectedIndex = records.indexOf(item);
+          paySearch.value = '';
+          renderPayments();
+          openPaymentTab('policy');
+          shipment.focus({preventScroll:true});
+        });
+      }
       span.textContent = column === 1 ? money(value) : value;
       if (column === 2 && item.status !== 'finance') {
         const days = (Date.parse(item.due) - referenceDate) / 86400000;
@@ -87,11 +121,13 @@ function renderLedger() {
   notice.textContent = '';
 }
 function renderPayments() {
+  paySearch.placeholder = paySearch.getAttribute('aria-label');
   renderRecord();
   renderLedger();
 }
 function resetPayments() {
   records.forEach(item => item.status = item.initial);
+  paySearch.value = '';
   shipment.selectedIndex = 0;
   statusFilter.value = 'all';
   renderPayments();
@@ -133,4 +169,5 @@ one('#export').addEventListener('click', () => {
   }
 });
 document.addEventListener('portfolio-language', renderPayments);
+openPaymentTab('policy');
 resetPayments();

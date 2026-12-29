@@ -130,12 +130,20 @@
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="demo.css?v=1">
   <script defer src="app.js?v=9"></script>
   <script defer src="walet.js?v=7"></script>
-  <script defer src="monitor.js?v=4"></script>
+  <script defer src="assets/vendor/fflate-0.8.2.min.js"></script>
+  <script defer src="laporan.js?v=4"></script>
+  <script defer src="simulasi.js?v=5"></script>
+  <script defer src="monitor.js?v=5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="shield-app" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="wallet-app" viewBox="0 0 24 24"><path d="M4 6l13-4v4M21 10V7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16v-4"/><rect x="14" y="11" width="8" height="5" rx="1"/></symbol>
+    <symbol id="search-app" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
@@ -293,25 +301,37 @@
           </div>
           <a class="text-link case-link" href="kfi.html"><span data-en="Explore customs monitoring">Lihat pemantauan pabean</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="tracker" role="group" aria-labelledby="monitor-title">
-          <div class="panel-top">
-            <strong id="monitor-title" data-en="Customs records">Dokumen pabean</strong>
-            <span data-en="Demo · Fictional data">Demo · Data fiktif</span>
-          </div>
-          <div class="filters">
-            <label class="search-field">
+        <div class="app-demo customs" role="group" aria-labelledby="monitor-title">
+          <div class="demo-shell">
+            <div class="demo-rail">
+              <div class="rail-title"><strong>KFI LEGAL<br><span>EXPORT IMPORT</span></strong><small>Control Center</small></div>
+              <div class="demo-nav" role="group" aria-label="Dokumen BC" data-label="Customs declarations">
+                <button type="button" data-tab="all" aria-pressed="false"><svg aria-hidden="true"><use href="#grid-app"/></svg><b><span data-en="Overview">Ringkasan</span></b></button>
+                <strong><span data-en="Customs">Dokumen BC</span></strong>
+                <button type="button" data-tab="4.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 4.0">BC 4.0</span><small data-en="Inbound">Pemasukan</small></b><em>1</em></button><button type="button" data-tab="3.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 3.0">BC 3.0</span><small data-en="Export">Ekspor</small></b><em>1</em></button><button type="button" data-tab="2.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.0">BC 2.0</span><small data-en="Import">Impor</small></b><em>1</em></button><button type="button" data-tab="2.3" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.3">BC 2.3</span><small data-en="Import to TPB">Impor ke TPB</small></b><em>2</em></button>
+              </div>
+              <small class="rail-company">PT Kalimantan Ferro Industry</small>
+            </div>
+            <div class="demo-core">
+              <div class="demo-bar"><label class="search-field">
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
               <input type="search" id="search" placeholder="Cari nomor atau jenis BC" aria-label="Cari nomor atau jenis BC" data-label="Search by ID or BC type" autocomplete="off">
-            </label>
-            <select id="status" aria-label="Filter dokumen" data-label="Filter records">
+            </label><span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span></div>
+              <div class="desk">
+                <div class="desk-title"><h4 id="monitor-title"><span data-en="Overview">Ringkasan</span></h4><select id="status" aria-label="Filter dokumen" data-label="Filter records">
               <option value="all" data-en="All records">Semua dokumen</option>
               <option value="history" data-en="CEISA history">Riwayat CEISA</option>
               <option value="reminder" data-en="Reminders">Pengingat</option>
-            </select>
-          </div>
-          <div class="record-list" id="records"></div>
+            </select></div>
+                <div class="demo-stats" aria-live="polite"></div>
+                <div class="doc-list"><div class="doc-head"><span data-en="Document">Dokumen</span><span data-en="Reference">Nomor aju</span><span>Status</span></div>
+                  <div class="record-list" id="records"></div>
           <p id="empty" hidden><span data-en="No matching records.">Dokumen tidak ditemukan.</span> <button type="button" class="clear" data-en="Clear filters">Hapus filter</button></p>
           <p class="hint" data-en="Select a record to view its history or preview a reminder.">Pilih dokumen untuk melihat riwayat atau contoh pengingat.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
       <article class="project" id="bayarkita" aria-labelledby="pay-title">
@@ -321,26 +341,72 @@
           <p data-en="When I took on nickel ore cargo insurance, I built BayarKita to manage applications and check policies.">Ketika mulai menangani asuransi pengiriman bijih nikel, saya membuat BayarKita untuk mengelola pengajuan dan memeriksa polis.</p>
           <p data-en="BayarKita fills out premium payment requests using policy and invoice details. I review the forms before submitting them to Finance. My department manager can track each request.">BayarKita mengisi formulir pengajuan pembayaran premi dari data polis dan tagihan. Saya meninjaunya sebelum mengajukan pembayaran ke Finance. Manajer departemen dapat memantau statusnya.</p>
           <div class="tools" aria-label="Teknologi" data-label="Technologies"><span>Google Apps Script</span><span>Google Sheets</span></div>
-          <a class="text-link case-link" href="bayarkita.html"><span data-en="Try the BayarKita demo">Coba demo BayarKita</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link case-link" href="bayarkita.html"><span data-en="About BayarKita">Tentang BayarKita</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="invoice-sample" id="simulasi">
-          <div class="panel-top">
-            <strong>BayarKita</strong>
-            <span data-en="Demo · Fictional data">Demo · Data fiktif</span>
-          </div>
-          <div class="invoice-body">
-            <div class="invoice-line">
-              <svg aria-hidden="true"><use href="#page"/></svg>
-              <div><strong data-en="Premium payment request">Pengajuan pembayaran premi</strong><span>DEMO-01</span></div>
+        <div class="app-demo payments" id="simulasi" role="group" aria-label="Demo BayarKita" data-label="BayarKita demo">
+          <div class="demo-shell">
+            <div class="demo-rail">
+              <div class="rail-title"><strong>Bayar<span>Kita</span></strong><small>PT Kalimantan Ferro Industry</small></div>
+              <div class="demo-nav" role="group" aria-label="Menu BayarKita" data-label="BayarKita menu"><button type="button" data-tab="policy" aria-pressed="false"><svg aria-hidden="true"><use href="#shield-app"/></svg><b><span data-en="Policy requests">Pengajuan polis</span></b></button><button type="button" data-tab="ledger" aria-pressed="false"><svg aria-hidden="true"><use href="#wallet-app"/></svg><b><span data-en="Payment center">Pusat pembayaran</span></b></button></div>
+              <small class="rail-company"><span data-en="Payment Management">Manajemen Pembayaran</span></small>
             </div>
-            <dl>
-              <div><dt data-en="Cargo">Kargo</dt><dd data-en="Nickel ore">Bijih nikel</dd></div>
-              <div><dt data-en="Policy number">Nomor polis</dt><dd>POL-DEMO-01</dd></div>
-              <div><dt data-en="Invoice">Tagihan</dt><dd>INV-DEMO-01</dd></div>
-            </dl>
-            <div class="invoice-total">
-              <span data-en="Premium">Nilai premi</span>
-              <strong data-en="IDR 1,250,000">Rp1.250.000</strong>
+            <div class="demo-core">
+              <div class="demo-bar">
+                <label class="search-field"><svg aria-hidden="true"><use href="#search-app"/></svg><input id="pay-search" type="search" aria-label="Cari polis atau tagihan" data-label="Search policy or invoice" placeholder="Cari polis atau tagihan"></label>
+                <span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span>
+              </div>
+              <div class="desk">
+                <div id="policy-pane">
+                  <div class="desk-title"><h4 data-en="Policy requests">Pengajuan polis</h4><strong class="app-state"></strong></div>
+                  <div class="invoice-sample"><div class="invoice-body">
+          <label class="policy-picker"><span data-en="Select a shipment">Pilih pengiriman</span>
+            <select id="shipment" aria-controls="policy-data">
+              <option value="0" data-en="DEMO-01 · Nickel ore">DEMO-01 · Bijih nikel</option>
+              <option value="1" data-en="DEMO-02 · Nickel ore">DEMO-02 · Bijih nikel</option>
+              <option value="2" data-en="DEMO-03 · Nickel ore">DEMO-03 · Bijih nikel</option>
+            </select>
+          </label>
+          <dl id="policy-data" aria-live="polite"></dl>
+          <div class="invoice-total"><span data-en="Premium">Nilai premi</span><strong id="premium"></strong></div>
+          <label class="confirm"><input id="checked" type="checkbox"><span data-en="I have checked the sample policy and invoice.">Saya sudah memeriksa contoh polis dan tagihan.</span></label>
+          <button class="button ink-button" type="button" id="generate" disabled aria-haspopup="dialog" aria-controls="request-form"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="Generate form">Buat formulir</span></button>
+          <p class="hint" data-en="This demo only creates a sample form. It does not send requests or make payments.">Demo hanya membuat formulir contoh. Tidak ada pengajuan yang dikirim atau pembayaran yang diproses.</p>
+        </div></div>
+                </div>
+                <div id="ledger-pane" hidden>
+                  <div class="desk-title"><h4 id="ledger-heading" data-en="Payment center">Pusat pembayaran</h4></div>
+                  <div class="workbench">
+        <header>
+          <label class="policy-picker">
+            <span data-en="Filter by status">Filter status</span>
+            <select id="filter-pay">
+              <option value="all" data-en="All requests">Semua pengajuan</option>
+              <option value="review" data-en="Awaiting review">Perlu diperiksa</option>
+              <option value="checked" data-en="Policy reviewed">Polis diperiksa</option>
+              <option value="ready" data-en="Form ready">Formulir siap</option>
+              <option value="finance" data-en="Sent to Finance">Diajukan ke Finance</option>
+            </select>
+          </label>
+          <button type="button" id="export" class="button ink-button"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download Excel">Unduh Excel</span></button>
+        </header>
+        <table aria-labelledby="ledger-heading">
+          <thead><tr>
+            <th scope="col" data-en="Shipment">Pengiriman</th>
+            <th scope="col" data-en="Premium (IDR)">Premi (Rp)</th>
+            <th scope="col" data-en="Due date">Jatuh tempo</th>
+            <th scope="col">Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="lab-actions">
+          <button type="button" id="reset-demo" class="clear" data-en="Reset demo">Atur ulang demo</button>
+          <span id="counter" aria-live="polite"></span>
+        </div>
+        <p id="lab-notice" role="status"></p>
+      </div>
+                  <p class="demo-date" data-en="The reference date for these sample reminders is 28 December 2026.">Tanggal acuan pengingat pada demo ini adalah 28 Desember 2026.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -472,6 +538,17 @@
     <div class="cv-sheet" tabindex="0" role="region" aria-label="CV Sofyar Angkouw">
       <img alt="CV Sofyar Nutfah Afrizal Angkouw" width="1449" height="2048">
     </div>
+  </dialog>
+<dialog id="request-form" aria-labelledby="form-title">
+    <div class="demo-header">
+      <div class="category" data-en="BayarKita · Sample form">BayarKita · Formulir contoh</div>
+      <form method="dialog"><button autofocus class="round close" aria-label="Tutup" data-label="Close"><svg aria-hidden="true"><use href="#toggle"/></svg></button></form>
+    </div>
+    <h2 id="form-title" data-en="Premium payment request">Pengajuan pembayaran premi</h2>
+    <dl id="fields"></dl>
+    <div class="invoice-total"><span data-en="Amount requested">Jumlah pengajuan</span><strong id="form-amount"></strong></div>
+    <p data-en="Fictional data for demonstration only. This form cannot be used for payment.">Data fiktif untuk demonstrasi. Formulir ini tidak berlaku untuk pembayaran.</p>
+    <button id="print-form" type="button" class="button ink-button"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="Print or save as PDF">Cetak atau simpan PDF</span></button>
   </dialog>
 </body>
 </html>

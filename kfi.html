@@ -82,11 +82,16 @@
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="demo.css?v=1">
   <script defer src="app.js?v=8"></script>
-  <script defer src="monitor.js?v=4"></script>
+  <script defer src="monitor.js?v=5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="shield-app" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="wallet-app" viewBox="0 0 24 24"><path d="M4 6l13-4v4M21 10V7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16v-4"/><rect x="14" y="11" width="8" height="5" rx="1"/></symbol>
+    <symbol id="search-app" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
@@ -130,25 +135,37 @@
             <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span>
           </div>
       </div>
-        <div class="tracker" role="group" aria-labelledby="monitor-title">
-          <div class="panel-top">
-            <strong id="monitor-title" data-en="Customs records">Dokumen pabean</strong>
-            <span data-en="Demo · Fictional data">Demo · Data fiktif</span>
-          </div>
-          <div class="filters">
-            <label class="search-field">
+        <div class="app-demo customs" role="group" aria-labelledby="monitor-title">
+          <div class="demo-shell">
+            <div class="demo-rail">
+              <div class="rail-title"><strong>KFI LEGAL<br><span>EXPORT IMPORT</span></strong><small>Control Center</small></div>
+              <div class="demo-nav" role="group" aria-label="Dokumen BC" data-label="Customs declarations">
+                <button type="button" data-tab="all" aria-pressed="false"><svg aria-hidden="true"><use href="#grid-app"/></svg><b><span data-en="Overview">Ringkasan</span></b></button>
+                <strong><span data-en="Customs">Dokumen BC</span></strong>
+                <button type="button" data-tab="4.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 4.0">BC 4.0</span><small data-en="Inbound">Pemasukan</small></b><em>1</em></button><button type="button" data-tab="3.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 3.0">BC 3.0</span><small data-en="Export">Ekspor</small></b><em>1</em></button><button type="button" data-tab="2.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.0">BC 2.0</span><small data-en="Import">Impor</small></b><em>1</em></button><button type="button" data-tab="2.3" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.3">BC 2.3</span><small data-en="Import to TPB">Impor ke TPB</small></b><em>2</em></button>
+              </div>
+              <small class="rail-company">PT Kalimantan Ferro Industry</small>
+            </div>
+            <div class="demo-core">
+              <div class="demo-bar"><label class="search-field">
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
               <input type="search" id="search" placeholder="Cari nomor atau jenis BC" aria-label="Cari nomor atau jenis BC" data-label="Search by ID or BC type" autocomplete="off">
-            </label>
-            <select id="status" aria-label="Filter dokumen" data-label="Filter records">
+            </label><span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span></div>
+              <div class="desk">
+                <div class="desk-title"><h4 id="monitor-title"><span data-en="Overview">Ringkasan</span></h4><select id="status" aria-label="Filter dokumen" data-label="Filter records">
               <option value="all" data-en="All records">Semua dokumen</option>
               <option value="history" data-en="CEISA history">Riwayat CEISA</option>
               <option value="reminder" data-en="Reminders">Pengingat</option>
-            </select>
-          </div>
-          <div class="record-list" id="records"></div>
+            </select></div>
+                <div class="demo-stats" aria-live="polite"></div>
+                <div class="doc-list"><div class="doc-head"><span data-en="Document">Dokumen</span><span data-en="Reference">Nomor aju</span><span>Status</span></div>
+                  <div class="record-list" id="records"></div>
           <p id="empty" hidden><span data-en="No matching records.">Dokumen tidak ditemukan.</span> <button type="button" class="clear" data-en="Clear filters">Hapus filter</button></p>
           <p class="hint" data-en="Select a record to view its history or preview a reminder.">Pilih dokumen untuk melihat riwayat atau contoh pengingat.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
     </section>
     <section class="change" aria-label="Alur kerja" data-label="Workflow">
