@@ -177,7 +177,33 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   });
-  for (const section of all('.numbers, .about, .project, .step, .background')) {
+  for (const section of all('.numbers, .about, .project, .step, .change, .training, .background')) {
     if (section.getBoundingClientRect().top >= innerHeight) reveal.observe(section);
   }
+}
+
+one('#see-cert')?.addEventListener('click', () => one('#cert').showModal());
+
+const share = one('#share');
+if (share) {
+  const status = one('#share-status');
+  document.addEventListener('portfolio-language', () => { status.textContent = ''; });
+  share.addEventListener('click', async () => {
+    const url = one('link[rel="canonical"]').href + localize('', '?lang=en');
+    status.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share({title:document.title, url});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = localize('Tautan kartu disalin.', 'Card link copied.');
+    } catch {
+      status.textContent = url;
+    }
+  });
 }
