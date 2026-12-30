@@ -132,8 +132,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
-  <script defer src="app.js?v=12"></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script defer src="app.js?v=13"></script>
+  <script defer src="statistik.js?v=1"></script>
   <script defer src="walet.js?v=7"></script>
 </head>
 <body>
@@ -289,6 +290,22 @@
           <svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download portfolio PDF (ID)">Unduh Portofolio PDF</span>
         </a>
       </div>
+      <section class="band work-stats" id="ringkasan" aria-label="Proyek internal di KFI" data-label="Internal projects at KFI">
+        <dl class="numbers">
+          <div><dt data-en="customs documents tracked">dokumen pabean dalam rekap</dt><dd>600+</dd></div>
+          <div><dt data-en="teams using the customs app">departemen pengguna aplikasi pabean</dt><dd>3</dd></div>
+          <div><dt data-en="internal apps I built at KFI">aplikasi internal yang saya buat di KFI</dt><dd>2</dd></div>
+        </dl>
+        <details id="perjalanan">
+          <summary><span data-en="How I built the two apps">Perjalanan dua aplikasi di KFI</span><svg aria-hidden="true"><use href="#toggle"/></svg></summary>
+          <ol class="year-flow">
+            <li><span>2024</span><strong data-en="The first register">Rekap awal</strong><p data-en="I started an Excel register to keep track of customs documents. I also kept the 2022 and 2023 records for reference.">Atas inisiatif sendiri, saya mulai merekap dokumen pabean di Excel. Saya juga menyimpan arsip 2022 dan 2023 sebagai referensi.</p></li>
+            <li><span>2025</span><strong data-en="Missed updates">Kendala di Excel</strong><p data-en="I had to find the right row for each change. I sometimes missed an update, so I wanted a clearer view of pending work.">Setiap ada perubahan status, saya harus mencari baris yang sesuai. Kadang ada pembaruan yang terlewat. Saya ingin bisa langsung melihat dokumen yang perlu ditindaklanjuti.</p></li>
+            <li><span data-en="Early December 2026">Awal Desember 2026</span><strong data-en="Customs app">Aplikasi pabean</strong><p data-en="I turned the register into a web app with Google Apps Script. Today, 3–5 people in Purchasing, Export-Import and Finance use it daily.">Saya mengubah rekap Excel menjadi aplikasi web dengan Google Apps Script. Kini 3–5 orang dari Purchasing, Ekspor-Impor, dan Finance menggunakannya setiap hari.</p></li>
+            <li><span data-en="Late December 2026">Akhir Desember 2026</span><strong>BayarKita</strong><p data-en="When I took on cargo insurance, I built BayarKita to fill out premium payment requests. My manager can check their status.">Saat mulai menangani asuransi kargo, saya membuat BayarKita untuk mengisi formulir pembayaran premi secara otomatis. Manajer saya bisa memantau status pengajuan.</p></li>
+          </ol>
+        </details>
+      </section>
       <div class="project-gallery">
         <article id="pabean" class="project-preview" aria-labelledby="customs-title">
           <a class="preview-screen" href="kfi.html#demo-pabean" tabindex="-1" aria-hidden="true">
@@ -298,7 +315,8 @@
           <h3 id="customs-title" data-en="Customs Document Monitoring System">Sistem Monitoring Dokumen Pabean</h3>
           <p data-en="I turned my Excel register into a web app that three departments use to track over 600 customs documents.">Saya mengubah rekap Excel menjadi aplikasi web yang dipakai tiga departemen untuk memantau lebih dari 600 dokumen pabean.</p>
           <div class="preview-actions">
-            <a class="button ink-button" href="kfi.html#demo-pabean" aria-label="Coba demo dokumen pabean" data-label="Try the customs demo"><span data-en="Try demo">Coba Demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button ink-button" href="kfi.html#tur-pabean" aria-label="Mulai tur pabean" data-label="Start the customs tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span data-en="Start tour">Mulai tur</span></a>
+            <a class="text-link" href="kfi.html#demo-pabean" aria-label="Coba demo dokumen pabean" data-label="Try the customs demo"><span data-en="Explore demo">Coba demo</span></a>
             <a class="text-link" href="kfi.html" aria-label="Baca studi kasus dokumen pabean" data-label="Read the customs case study"><span data-en="Case study">Studi kasus</span></a>
           </div>
         </article>
@@ -310,7 +328,8 @@
           <h3 id="pay-title">BayarKita</h3>
           <p data-en="I built BayarKita to fill out premium payment requests automatically using cargo insurance policies and invoices.">Saya membuat BayarKita untuk mengisi formulir pengajuan pembayaran premi secara otomatis dari data polis dan tagihan asuransi kargo.</p>
           <div class="preview-actions">
-            <a class="button ink-button" href="bayarkita.html#demo-bayarkita" aria-label="Coba demo BayarKita" data-label="Try the BayarKita demo"><span data-en="Try demo">Coba Demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button ink-button" href="bayarkita.html#tur-bayarkita" aria-label="Mulai tur BayarKita" data-label="Start the BayarKita tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span data-en="Start tour">Mulai tur</span></a>
+            <a class="text-link" href="bayarkita.html#demo-bayarkita" aria-label="Coba demo BayarKita" data-label="Try the BayarKita demo"><span data-en="Explore demo">Coba demo</span></a>
             <a class="text-link" href="bayarkita.html" aria-label="Baca studi kasus BayarKita" data-label="Read the BayarKita case study"><span data-en="Case study">Studi kasus</span></a>
           </div>
         </article>

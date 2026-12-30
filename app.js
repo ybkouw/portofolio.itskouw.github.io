@@ -213,3 +213,13 @@ if (share) {
     }
   });
 }
+
+// A direct link to the development timeline should also reveal its contents.
+const projectHistory = one('details#perjalanan');
+if (projectHistory) {
+  const openHistory = () => {
+    if (location.hash === '#perjalanan') projectHistory.open = true;
+  };
+  window.addEventListener('hashchange',openHistory);
+  openHistory();
+}

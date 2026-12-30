@@ -209,6 +209,7 @@ function showSlip(r) {
   ]).replace(/^<dl[^>]*>|<\/dl>$/g,'');
   one('#form-amount').textContent=amount(r.premium);
   one('#back-to-na').onclick=()=>{one('#request-form').close();payDetail(r);};
+  tour.formView();
   one('#request-form').showModal();
   one('#request-form').scrollTop=0;
 }

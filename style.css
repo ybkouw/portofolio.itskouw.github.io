@@ -105,8 +105,8 @@ summary::-webkit-details-marker {display:none}
 .round svg,#expand svg {transition:transform .24s}
 details[open] .round svg,#expand.collapse svg,.close svg {transform:rotate(45deg)}
 details ul {display:grid;gap:18px;margin:0 6% 36px 26%;list-style:none;padding:0;line-height:1.58;color:var(--body)}
-details li {display:grid;grid-template-columns:minmax(140px,23%) 1fr;gap:5%;text-wrap:pretty}
-details li strong {color:var(--navy);font-weight:650;line-height:1.45}
+.experience details li {display:grid;grid-template-columns:minmax(140px,23%) 1fr;gap:5%;text-wrap:pretty}
+.experience details li strong {color:var(--navy);font-weight:650;line-height:1.45}
 
 /* Project stories */
 .project {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:6%;align-items:center;margin-top:clamp(36px,4vw,72px)}
@@ -255,7 +255,7 @@ dialog p {margin-block:14px;font-size:1rem}
   .period {color:var(--accent)}
   .round {width:44px;height:44px}
   details ul {font-size:.95rem;margin:-4px 0 23px;line-height:1.58}
-  details li {grid-template-columns:1fr;gap:4px}
+  .experience details li {grid-template-columns:1fr;gap:4px}
   .background {grid-template-columns:1fr;gap:44px}
   dl {margin-top:22px}
   .category {margin-bottom:9px;font-size:.7rem}
@@ -809,3 +809,54 @@ footer .links .text-link {font-size:1.06rem}
   .sculpture {animation-delay:.06s}
   .experience details[open] ul,dialog[open] {animation:lift .25s ease-out}
 }
+
+/* Keep the KFI figures and their underlying history together. */
+.work-stats .numbers {width:100%;padding:clamp(23px,2.65vw,40px) 10px}
+.work-stats .numbers dt {max-width:19ch}
+.work-stats details {margin-inline:clamp(18px,3vw,46px);border-top:1px solid #ffffff45}
+.work-stats summary {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;list-style:none;font-weight:620;line-height:1.4}
+.work-stats summary::-webkit-details-marker {display:none}
+.work-stats summary svg {transition:transform .2s}
+.work-stats details[open] summary svg {transform:rotate(45deg)}
+.work-stats summary:hover {color:#bed9ff}
+.work-stats .year-flow {grid-template-columns:repeat(4,minmax(0,1fr));margin:21px 0 0;padding-bottom:36px}
+.work-stats .year-flow li {padding-right:clamp(12px,1.35vw,24px)}
+.work-stats .year-flow li:last-child {padding-right:0}
+.work-stats .year-flow strong {color:#fffaf1;font-size:clamp(1.55rem,2.05vw,2.45rem);margin:12px 0}
+.work-stats .year-flow p {font-size:.965rem}
+#proyek .preview-actions {gap:10px clamp(16px,1.65vw,30px)}
+.preview-actions .button {gap:9px;padding-inline:19px}
+.preview-actions .button svg {fill:currentColor;stroke-width:1;width:1em}
+.preview-actions .text-link {min-height:44px}
+@media(max-width:1100px){
+ .work-stats .year-flow {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+ .work-stats .year-flow li:nth-child(even) {padding-right:0}
+ .work-stats .year-flow li p {max-width:none}
+}
+@media(max-width:720px){
+ .work-stats .year-flow {grid-template-columns:1fr;gap:0;margin-top:4px;padding-bottom:24px}
+ .work-stats .year-flow li {padding-right:0}
+ .work-stats .year-flow strong {margin:5px 0 8px}
+ .work-stats .numbers dt {font-size:.85rem}
+}
+@media(max-width:540px){
+ .work-stats .numbers {display:block;padding:15px 20px 12px}
+ .work-stats .numbers div {display:grid;grid-template-columns:76px 1fr;padding:9px 0;align-items:center;text-align:left;gap:14px}
+ .work-stats .numbers div+div {border:0}
+ .work-stats .numbers dt {font-size:.91rem;max-width:26ch;text-wrap:pretty}
+ .work-stats .numbers dd {font-size:2.1rem;text-align:right}
+ .work-stats summary {font-size:.93rem}
+ .preview-actions .button {padding-inline:14px;font-size:.91rem}
+ #proyek .preview-actions {column-gap:14px}
+ #proyek .preview-actions .text-link {font-size:.9rem}
+}
+@media(max-width:360px) {
+ #proyek .preview-actions {display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 24px}
+ #proyek .preview-actions .button {grid-column:1/-1;justify-content:center}
+}
+.privacy-open{color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:.875rem;min-height:36px}
+.card-info .privacy-open{color:var(--muted)}
+#privacy form{display:flex;gap:12px;flex-wrap:wrap}
+#privacy h2{font-size:2rem}
+#privacy [role=status]{font-weight:650}
+@media(max-width:720px){.signoff .privacy-open{flex-basis:100%;text-align:left}}

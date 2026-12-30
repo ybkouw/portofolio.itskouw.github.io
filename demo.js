@@ -11,7 +11,7 @@ const dateText = (value, options = {day:'numeric',month:'short',year:'numeric'})
 const countText = value => value.toLocaleString(langTag());
 const cleanQuery = value => value.toLowerCase().replace(/[.\s-]/g,'');
 const paths = {
-  menu:'M3 5h18M3 12h18M3 19h18', close:'M5 5l14 14M19 5 5 19', add:'M12 5v14M5 12h14',
+  play:'M6 4 20 12 6 20Z',menu:'M3 5h18M3 12h18M3 19h18', close:'M5 5l14 14M19 5 5 19', add:'M12 5v14M5 12h14',
   check:'M4 12l5 5 11-11', next:'M9 5l7 7-7 7', back:'M15 5l-7 7 7 7',
   reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6', expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
   bell:'M4 17h16q-2-2-2-7a6 6 0 0 0-12 0q0 5-2 7M10 20q2 2 4 0M12 2v2',
@@ -43,9 +43,10 @@ function metric(key,title,value,tone,symbol,caption='') {
 }
 function openBox(title,html) {
   box.innerHTML = `<header><div><small>${T('Demo · Data fiktif','Demo · Fictional data')}</small><h2 id="box-title">${title}</h2></div>${iconBtn('close',T('Tutup','Close'),'close')}</header>${html}`;
+  tour.guide();
   if (!box.open) box.showModal();
   box.scrollTop = 0;
-  box.querySelector('button').focus({preventScroll:true});
+  (box.querySelector('.tour-step')||box.querySelector('button')).focus({preventScroll:true});
 }
 function note(message) {
   const el = one('#d-note');
@@ -90,7 +91,7 @@ function renderDemo() {
   const heading = tabs.find(item=>item[0]===state.tab)?.[1]||T('Hasil pencarian','Search results');
   const typing = document.activeElement===one('.d-find input');
   const wide = appDemo.classList.contains('expanded');
-  const markup = `<div class="d-shell">
+  const markup = `${tour.bar()}<div class="d-shell">
     <aside class="d-side">
       <div class="d-brand">${brand}</div>
       ${action('menu',T('Menu','Menu'),'menu','d-menu','aria-expanded="false" aria-controls="d-nav"')}
@@ -139,6 +140,8 @@ function demoClick(event) {
   const [key,arg] = target.dataset.do.split(':');
   if (one('.d-find input')===document.activeElement) document.activeElement.blur();
   switch(key) {
+    case 'tour': tour.start(); break;
+    case 'tour-report': tour.reportView(); break;
     case 'menu':
       target.setAttribute('aria-expanded', String(appDemo.classList.toggle('show-menu')));
       break;

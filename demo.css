@@ -261,3 +261,28 @@ html:has(.expanded){overflow:hidden}
  .demo-popup .message-title{flex-wrap:wrap;gap:6px}
  #request-form .invoice-total strong{font-size:18px}
 }
+
+/* Prompts travel with the active form, including the printable payment slip. */
+.tour-bar,.tour-end{display:flex;align-items:center;gap:14px;padding:17px clamp(16px,2.5cqw,32px);background:#fff;border-bottom:1px solid var(--line)}
+.tour-bar{justify-content:space-between}
+.tour-bar strong{font-size:clamp(1rem,1.85cqw,1.3rem);line-height:1.25;display:block;letter-spacing:-.025em}
+.tour-bar span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.tour-bar .d-btn{font-size:15px;min-height:44px;flex:none;padding-inline:18px}
+.tour-bar .d-btn svg{fill:currentColor;stroke-width:1}
+.tour-step{background:#edf4ff;color:#12396f;position:relative;border-radius:10px;padding:15px 17px 17px;overflow:hidden;margin:14px 0 18px}
+.tour-step:focus{outline:none}
+#request-form .tour-step,body:has(.payments) .tour-step{background:#e5f5f5;color:#065766}
+.tour-step>span{display:block;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px}
+.tour-step>strong{display:block;font-size:17px;line-height:1.25}
+#demo-box .tour-step p,#request-form .tour-step p{color:inherit;font-size:14px;line-height:1.5;margin:5px 0 0}
+.tour-step>div{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#142b5012}
+.tour-step i{display:block;height:100%;background:currentColor}
+.tour-end{border-radius:10px;background:#ddf5ee;color:#065345;padding:14px;font-size:15px}
+.tour-result{background:#e4f6f0}
+@container app (max-width:510px){
+ .tour-bar{align-items:stretch;flex-direction:column;gap:12px}
+ .tour-bar span{font-size:13px}
+}
+@media print{.tour-step{display:none!important}}
+#request-form #print-form{margin-top:8px}
+#demo-box:has(.tour-step) > p:has(+.d-form){display:none}
