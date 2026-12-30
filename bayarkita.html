@@ -82,11 +82,12 @@
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="demo.css?v=1">
-  <script defer src="app.js?v=8"></script>
+  <link rel="stylesheet" href="demo.css?v=2">
+  <script defer src="app.js?v=11"></script>
   <script defer src="assets/vendor/fflate-0.8.2.min.js"></script>
-  <script defer src="laporan.js?v=4"></script>
-  <script defer src="simulasi.js?v=5"></script>
+  <script defer src="laporan.js?v=5"></script>
+  <script defer src="demo.js?v=2"></script>
+  <script defer src="simulasi.js?v=6"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -136,74 +137,10 @@
           <p data-en="I built BayarKita independently to prepare premium payment request forms and track the status of each request.">Saya mengembangkan BayarKita secara mandiri untuk menyiapkan formulir pengajuan pembayaran premi dan memantau status setiap pengajuan.</p>
         <div class="tools" aria-label="Teknologi" data-label="Technologies"><span>Google Apps Script</span><span>Google Sheets</span></div>
       </div>
-      <div class="app-demo payments" id="demo-bayarkita" role="group" aria-label="Demo BayarKita" data-label="BayarKita demo">
-          <div class="demo-shell">
-            <div class="demo-rail">
-              <div class="rail-title"><strong>Bayar<span>Kita</span></strong><small>PT Kalimantan Ferro Industry</small></div>
-              <div class="demo-nav" role="group" aria-label="Menu BayarKita" data-label="BayarKita menu"><button type="button" data-tab="policy" aria-pressed="false"><svg aria-hidden="true"><use href="#shield-app"/></svg><b><span data-en="Policy requests">Pengajuan polis</span></b></button><button type="button" data-tab="ledger" aria-pressed="false"><svg aria-hidden="true"><use href="#wallet-app"/></svg><b><span data-en="Payment center">Pusat pembayaran</span></b></button></div>
-              <small class="rail-company"><span data-en="Payment Management">Manajemen Pembayaran</span></small>
-            </div>
-            <div class="demo-core">
-              <div class="demo-bar">
-                <label class="search-field"><svg aria-hidden="true"><use href="#search-app"/></svg><input id="pay-search" type="search" aria-label="Cari polis atau tagihan" data-label="Search policy or invoice" placeholder="Cari polis atau tagihan"></label>
-                <span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span>
-              </div>
-              <div class="desk">
-                <div id="policy-pane">
-                  <div class="desk-title"><h4 data-en="Policy requests">Pengajuan polis</h4><strong class="app-state"></strong></div>
-                  <div class="invoice-sample"><div class="invoice-body">
-          <label class="policy-picker"><span data-en="Select a shipment">Pilih pengiriman</span>
-            <select id="shipment" aria-controls="policy-data">
-              <option value="0" data-en="DEMO-01 · Nickel ore">DEMO-01 · Bijih nikel</option>
-              <option value="1" data-en="DEMO-02 · Nickel ore">DEMO-02 · Bijih nikel</option>
-              <option value="2" data-en="DEMO-03 · Nickel ore">DEMO-03 · Bijih nikel</option>
-            </select>
-          </label>
-          <dl id="policy-data" aria-live="polite"></dl>
-          <div class="invoice-total"><span data-en="Premium">Nilai premi</span><strong id="premium"></strong></div>
-          <label class="confirm"><input id="checked" type="checkbox"><span data-en="I have checked the sample policy and invoice.">Saya sudah memeriksa contoh polis dan tagihan.</span></label>
-          <button class="button ink-button" type="button" id="generate" disabled aria-haspopup="dialog" aria-controls="request-form"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="Generate form">Buat formulir</span></button>
-          <p class="hint" data-en="This demo only creates a sample form. It does not send requests or make payments.">Demo hanya membuat formulir contoh. Tidak ada pengajuan yang dikirim atau pembayaran yang diproses.</p>
-        </div></div>
-                </div>
-                <div id="ledger-pane" hidden>
-                  <div class="desk-title"><h4 id="ledger-heading" data-en="Payment center">Pusat pembayaran</h4></div>
-                  <div class="workbench">
-        <header>
-          <label class="policy-picker">
-            <span data-en="Filter by status">Filter status</span>
-            <select id="filter-pay">
-              <option value="all" data-en="All requests">Semua pengajuan</option>
-              <option value="review" data-en="Awaiting review">Perlu diperiksa</option>
-              <option value="checked" data-en="Policy reviewed">Polis diperiksa</option>
-              <option value="ready" data-en="Form ready">Formulir siap</option>
-              <option value="finance" data-en="Sent to Finance">Diajukan ke Finance</option>
-            </select>
-          </label>
-          <button type="button" id="export" class="button ink-button"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download Excel">Unduh Excel</span></button>
-        </header>
-        <table aria-labelledby="ledger-heading">
-          <thead><tr>
-            <th scope="col" data-en="Shipment">Pengiriman</th>
-            <th scope="col" data-en="Premium (IDR)">Premi (Rp)</th>
-            <th scope="col" data-en="Due date">Jatuh tempo</th>
-            <th scope="col">Status</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-        <div class="lab-actions">
-          <button type="button" id="reset-demo" class="clear" data-en="Reset demo">Atur ulang demo</button>
-          <span id="counter" aria-live="polite"></span>
-        </div>
-        <p id="lab-notice" role="status"></p>
+      <div class="app-demo payments" id="demo-bayarkita" role="region" aria-label="Demo BayarKita" data-label="BayarKita demo">
+        <noscript>Aktifkan JavaScript untuk mencoba demo ini.</noscript>
       </div>
-                  <p class="demo-date" data-en="The reference date for these sample reminders is 28 December 2026.">Tanggal acuan pengingat pada demo ini adalah 28 Desember 2026.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    </section>
     <section class="change" aria-label="Alur kerja" data-label="Workflow">
       <div>
         <div class="category"><span data-en="Before submission">Sebelum pengajuan</span></div>
@@ -261,7 +198,9 @@
     <dl id="fields"></dl>
     <div class="invoice-total"><span data-en="Amount requested">Jumlah pengajuan</span><strong id="form-amount"></strong></div>
     <p data-en="Fictional data for demonstration only. This form cannot be used for payment.">Data fiktif untuk demonstrasi. Formulir ini tidak berlaku untuk pembayaran.</p>
+    <button id="back-to-na" class="d-btn" data-en="View payment status">Lihat status pembayaran</button>
     <button id="print-form" type="button" class="button ink-button"><svg aria-hidden="true"><use href="#page"/></svg><span data-en="Print or save as PDF">Cetak atau simpan PDF</span></button>
   </dialog>
+  <dialog id="demo-box" class="demo-popup" aria-labelledby="box-title"></dialog>
 </body>
 </html>

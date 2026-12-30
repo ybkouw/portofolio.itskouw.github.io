@@ -1,15 +1,15 @@
 'use strict';
 
 // A single-sheet XLSX report. All data stays in the browser.
-function exportWorkbook(title, headers, rows) {
+function exportWorkbook(title, headers, rows, filename = 'BayarKita-Demo.xlsx') {
   const ns = 'http://schemas.openxmlformats.org/';
   const main = ns + 'spreadsheetml/2006/main';
   const rel = ns + 'officeDocument/2006/relationships';
   const office = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
-  const columns = 'ABCD';
+  const columns = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const xml = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const last = columns[headers.length - 1];
-  const widths = [24,22,26,32];
+  const widths = headers.map((label, i) => Math.min(45, Math.max(17, label.length + 5, ...rows.map(row => String(row[i]).length + 5))));
   const columnTags = widths.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
   const lines = [[title], headers, ...rows].map((values,i) => {
     const n = i + 1;
@@ -57,7 +57,7 @@ function exportWorkbook(title, headers, rows) {
   const parts = Object.fromEntries(Object.entries(files).map(([path,body]) => [path, fflate.strToU8(body)]));
   const blob = new Blob([fflate.zipSync(parts)], {type:office + 'sheet'});
   const link = document.createElement('a');
-  link.download = 'BayarKita-Demo.xlsx';
+  link.download = filename;
   link.href = URL.createObjectURL(blob);
   document.body.append(link);
   link.click();

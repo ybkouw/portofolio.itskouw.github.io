@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 155" fill="none">
+  <defs>
+    <linearGradient id="sky"><stop stop-color="#aadfff" stop-opacity="0"/><stop offset=".9" stop-color="#abefff" stop-opacity=".56"/></linearGradient>
+    <linearGradient id="shed" x2=".15" y2="1"><stop stop-color="#f0faff"/><stop offset="1" stop-color="#93c8fa"/></linearGradient>
+    <pattern id="grid" width="50" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 50 20M50 0 0 20" stroke="#e3faff" opacity=".22" stroke-width=".7"/></pattern>
+    <g id="warehouse">
+      <path d="m0 30 98-39 50 20v45L50 95 0 75" fill="#224d9e"/>
+      <path d="m0 30 24-23 26 43v45L0 75" fill="#84c6f2"/>
+      <path d="m-4 31 27-26 99-39-27 26" fill="#fff"/>
+      <path d="m23 5 99-39 31 45-100 41" fill="url(#shed)"/>
+      <path d="M36 1 65 45M50-5 79 39M64-11 93 33M78-17 107 27M92-23 121 21M106-29 135 15" stroke="#709ee4" stroke-opacity=".66"/>
+      <path d="m8 78 0-30 30 12v30" fill="#134184"/>
+      <path d="m12 55 22 9m-22-2 22 9m-22-2 22 9" stroke="#62a1e9"/>
+      <path d="M56 61 143 26M56 68l87-35" stroke="#66acff" stroke-width="4" stroke-dasharray="10 4"/>
+      <path d="M50 95 148 56" stroke="#102f70" stroke-width="4"/>
+    </g>
+    <g id="box">
+      <path d="m0 0 35-14 15 6-35 14Z" fill="#fff" opacity=".55"/>
+      <path d="m0 0 15 6v13L0 13Z" fill="currentColor"/>
+      <path d="m15 6 35-14V5L15 19Z" fill="currentColor"/>
+      <path d="m15 6 35-14V5L15 19Z" fill="#0c3277" opacity=".45"/>
+      <path d="M20 6v9m4-11v9m4-10v9m4-11v9m4-10v9m4-11v9m4-11v9" stroke="white" stroke-opacity=".36"/>
+    </g>
+    <g id="tower"><path d="M0 0h13l3 80H-3Z" fill="#c1e3ff"/><path d="M8 0h5l3 80H8Z" fill="#71a2d7"/><path d="M0 6h13M0 16h13" stroke="#3273b9" stroke-width="5"/></g>
+  </defs>
+  <path d="M0 93 98 65l53 7 62-38 38 10L352 4l75 43 33-18v126H0Z" fill="url(#sky)"/>
+  <path d="M20 142 240 55l220-7v107H20Z" fill="url(#grid)"/>
+  <path d="M83 140 309 50l151 60v45H124Z" fill="#143f8b" fill-opacity=".6"/>
+  <path d="M78 128 308 37l152 60v58H145Z" fill="#578ed2"/>
+  <path d="m114 133 201-80 123 49-129 52M450 73l-212 85" stroke="#bce9ff" stroke-width="2" stroke-dasharray="10 5"/>
+  <use xlink:href="#tower" x="348" y="10"/><use xlink:href="#tower" x="371" y="21"/>
+  <use xlink:href="#warehouse" transform="translate(302 66) scale(.72)"/>
+  <use xlink:href="#warehouse" transform="translate(165 54)"/>
+  <use xlink:href="#box" x="291" y="107" color="#37dac7"/><use xlink:href="#box" x="310" y="116" color="#a9cdfa"/>
+  <use xlink:href="#box" x="291" y="93" color="#ffba54"/><use xlink:href="#box" x="310" y="102" color="#32c8cb"/>
+  <use xlink:href="#box" x="357" y="132" color="#ffbd64"/><use xlink:href="#box" x="376" y="141" color="#b9f1ff"/>
+  <use xlink:href="#box" x="357" y="118" color="#b9f1ff"/><use xlink:href="#box" x="111" y="123" color="#72c1f9"/>
+  <use xlink:href="#box" x="90" y="114" color="#60dccc"/>
+  <path d="m35 77 121-48 51 20m-35-13 67-26 39 15M405 38l41-16" stroke="#b1ebff" stroke-dasharray="4 4"/>
+  <g fill="#acffff"><circle cx="36" cy="77" r="3"/><circle cx="156" cy="29" r="3"/><circle cx="239" cy="10" r="3"/><circle cx="446" cy="22" r="3"/></g>
+</svg>

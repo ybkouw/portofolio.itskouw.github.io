@@ -82,9 +82,12 @@
   <link rel="preload" as="font" href="assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="demo.css?v=1">
-  <script defer src="app.js?v=8"></script>
-  <script defer src="monitor.js?v=5"></script>
+  <link rel="stylesheet" href="demo.css?v=2">
+  <script defer src="app.js?v=11"></script>
+  <script defer src="assets/vendor/fflate-0.8.2.min.js"></script>
+  <script defer src="laporan.js?v=5"></script>
+  <script defer src="demo.js?v=2"></script>
+  <script defer src="monitor.js?v=6"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -135,38 +138,9 @@
             <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span>
           </div>
       </div>
-        <div class="app-demo customs" id="demo-pabean" role="group" aria-labelledby="monitor-title">
-          <div class="demo-shell">
-            <div class="demo-rail">
-              <div class="rail-title"><strong>KFI LEGAL<br><span>EXPORT IMPORT</span></strong><small>Control Center</small></div>
-              <div class="demo-nav" role="group" aria-label="Dokumen BC" data-label="Customs declarations">
-                <button type="button" data-tab="all" aria-pressed="false"><svg aria-hidden="true"><use href="#grid-app"/></svg><b><span data-en="Overview">Ringkasan</span></b></button>
-                <strong><span data-en="Customs">Dokumen BC</span></strong>
-                <button type="button" data-tab="4.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 4.0">BC 4.0</span><small data-en="Inbound">Pemasukan</small></b><em>1</em></button><button type="button" data-tab="3.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 3.0">BC 3.0</span><small data-en="Export">Ekspor</small></b><em>1</em></button><button type="button" data-tab="2.0" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.0">BC 2.0</span><small data-en="Import">Impor</small></b><em>1</em></button><button type="button" data-tab="2.3" aria-pressed="false"><svg aria-hidden="true"><use href="#page"/></svg><b><span data-en="BC 2.3">BC 2.3</span><small data-en="Import to TPB">Impor ke TPB</small></b><em>2</em></button>
-              </div>
-              <small class="rail-company">PT Kalimantan Ferro Industry</small>
-            </div>
-            <div class="demo-core">
-              <div class="demo-bar"><label class="search-field">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-              <input type="search" id="search" placeholder="Cari nomor atau jenis BC" aria-label="Cari nomor atau jenis BC" data-label="Search by ID or BC type" autocomplete="off">
-            </label><span class="sandbox-note" data-en="Demo · Fictional data">Demo · Data fiktif</span></div>
-              <div class="desk">
-                <div class="desk-title"><h4 id="monitor-title"><span data-en="Overview">Ringkasan</span></h4><select id="status" aria-label="Filter dokumen" data-label="Filter records">
-              <option value="all" data-en="All records">Semua dokumen</option>
-              <option value="history" data-en="CEISA history">Riwayat CEISA</option>
-              <option value="reminder" data-en="Reminders">Pengingat</option>
-            </select></div>
-                <div class="demo-stats" aria-live="polite"></div>
-                <div class="doc-list"><div class="doc-head"><span data-en="Document">Dokumen</span><span data-en="Reference">Nomor aju</span><span>Status</span></div>
-                  <div class="record-list" id="records"></div>
-          <p id="empty" hidden><span data-en="No matching records.">Dokumen tidak ditemukan.</span> <button type="button" class="clear" data-en="Clear filters">Hapus filter</button></p>
-          <p class="hint" data-en="Select a record to view its history or preview a reminder.">Pilih dokumen untuk melihat riwayat atau contoh pengingat.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="app-demo customs" id="demo-pabean" role="region" aria-label="Demo dokumen pabean" data-label="Customs demo">
+        <noscript>Aktifkan JavaScript untuk mencoba demo ini.</noscript>
+      </div>
     </section>
     <section class="change" aria-label="Alur kerja" data-label="Workflow">
       <div>
@@ -202,7 +176,7 @@
       </div>
       <div class="step">
         <div class="step-head"><span aria-hidden="true">03</span><h3 data-en="Example workflows">Contoh alur kerja</h3></div>
-        <p data-en="Select a record in the demo to explore a sample CEISA customs response history or preview reminders in three languages. The demo uses fictional data and illustrates features still in development.">Pilih dokumen pada demo untuk melihat contoh riwayat respons Bea Cukai di CEISA atau pratinjau pengingat dalam tiga bahasa. Demo menggunakan data fiktif dan menggambarkan fitur yang masih dikembangkan.</p>
+        <p data-en="Create a draft, simulate a CEISA response and see the dashboard update. Preview reminders in three languages for documents that need follow-up. The demo uses fictional data and includes features still in development.">Coba buat draf, simulasikan respons CEISA, lalu lihat perubahan status di dasbor. Untuk dokumen yang perlu ditindaklanjuti, tersedia pratinjau pengingat dalam tiga bahasa. Demo memakai data fiktif dan mencakup fitur yang masih dikembangkan.</p>
       </div>
     </section>
     <div class="related"><a class="text-link case-link" href="bayarkita.html"><span data-en="Next project · BayarKita">Proyek berikutnya · BayarKita</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
@@ -225,28 +199,6 @@
       <div class="signoff"><span>© Sofyar Nutfah Afrizal Angkouw</span><span>Samarinda, Indonesia</span></div>
     </div>
   </footer>
-  <dialog id="demo" aria-labelledby="demo-title">
-    <div class="demo-header">
-      <div>
-        <div class="category" data-en="Demo · Fictional data">Demo · Data fiktif</div>
-        <h2 id="demo-title"></h2>
-      </div>
-      <form method="dialog"><button class="round close" aria-label="Tutup" data-label="Close" autofocus><svg aria-hidden="true"><use href="#toggle"/></svg></button></form>
-    </div>
-    <p id="context"></p>
-    <ol id="timeline"></ol>
-    <div id="message">
-      <div class="message-title">
-        <strong data-en="WhatsApp preview">Pratinjau WhatsApp</strong>
-        <select id="message-language" aria-label="Bahasa pesan" data-label="Message language">
-          <option value="id">Indonesia</option>
-          <option value="en">English</option>
-          <option value="zh">中文</option>
-        </select>
-      </div>
-      <p id="preview" aria-live="polite"></p>
-      <small data-en="This demo does not send messages.">Demo ini tidak mengirim pesan.</small>
-    </div>
-  </dialog>
+  <dialog id="demo-box" class="demo-popup" aria-labelledby="box-title"></dialog>
 </body>
 </html>
