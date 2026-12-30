@@ -50,7 +50,7 @@ function setLanguage(lang) {
     preview.src = 'assets/previews/' + preview.dataset.preview + '-' + lang + '.png?v=2';
   }
   for (const link of all('[data-pdf]')) {
-    link.href = 'cv/CV-Sofyar-Angkouw-' + lang.toUpperCase() + '.pdf?v=9';
+    link.href = 'cv/CV-Sofyar-Angkouw-' + lang.toUpperCase() + '.pdf?v=10';
     link.title = localize('Unduh CV', 'Download CV');
   }
   one('.email [role=status]').textContent = '';
@@ -136,7 +136,7 @@ if (reader) {
     sheet.scrollTo(0, 0);
   }
   one('#view-cv').addEventListener('click', () => {
-    image.src = 'cv/preview-' + language.toUpperCase() + '.png?v=9';
+    image.src = 'cv/preview-' + language.toUpperCase() + '.png?v=10';
     reader.showModal();
     setZoom(false);
   });
